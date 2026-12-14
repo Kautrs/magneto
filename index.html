@@ -1,76 +1,61 @@
+<!-- === PARTE 1/10: Cabecera y Estilos de MAGNETO 1:1 (Rumptkgest Edition v2) === -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Metadatos básicos y estilos CSS para la simulación magnética 1:1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAGNETO 1:1 • WMM2025 + Shue 1998 + NOAA Live + Explorador</title>
-
-
+<title>MAGNETO 1:1 • WMM2025 + UNIX-360 + Kvant-Verk</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#04070f;color:#f8fafc;overflow:hidden;height:100vh;width:100vw;user-select:none;touch-action:none}
 canvas{display:block;width:100%;height:100%;cursor:grab}
 canvas:active{cursor:grabbing}
 .hud-top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px;flex-wrap:wrap;z-index:10}
-.panel{background:rgba(9,14,26,.86);backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:10px 13px;pointer-events:auto}
-.title{font-weight:800;font-size:.92rem;letter-spacing:.04em;background:linear-gradient(90deg,#e879f9,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;justify-content:space-between;align-items:center}
-.sub{font-size:.69rem;color:#94a3b8;margin-top:2px;font-family:ui-monospace,monospace}
-.curiosity-box{margin-top:5px;font-size:.7rem;color:#fbbf24;line-height:1.35;max-width:690px}
-.stats{display:flex;gap:10px;margin-top:6px;font-size:.69rem;font-family:ui-monospace,monospace;flex-wrap:wrap}
+.panel{background:rgba(9,14,26,.88);backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:10px 13px;pointer-events:auto}
+.title-wrap{display:flex;align-items:center;gap:10px}
+.kvant-flag{width:38px;height:24px;border-radius:4px;border:1px solid rgba(192,132,252,.55);box-shadow:0 0 12px rgba(168,85,247,.35);flex-shrink:0;overflow:hidden}
+.title{font-weight:800;font-size:.9rem;letter-spacing:.04em;background:linear-gradient(90deg,#c084fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;justify-content:space-between;align-items:center;gap:8px;flex:1}
+.sub{font-size:.69rem;color:#94a3b8;margin-top:3px;font-family:ui-monospace,monospace}
+.curiosity-box{margin-top:5px;font-size:.69rem;color:#fbbf24;line-height:1.35;max-width:710px}
+.stats{display:flex;gap:9px;margin-top:6px;font-size:.68rem;font-family:ui-monospace,monospace;flex-wrap:wrap}
 .mag-em{color:#e879f9;font-weight:700}
 .mag-in{color:#38bdf8;font-weight:700}
 .mag-eq{color:#f87171;font-weight:700}
-.mag-sw{color:#c084fc;font-weight:700}
-.controls{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-button{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:9px;padding:6px 8px;font-size:.71rem;font-weight:700;cursor:pointer;transition:all .15s}
-button:hover{border-color:#e879f9}
-button.on{background:rgba(217,70,239,.22);border-color:#e879f9;color:#f5d0fe}
+.mag-ux{color:#c084fc;font-weight:700}
+.controls{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:560px}
+button,select{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:9px;padding:6px 8px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .15s}
+button:hover,select:hover{border-color:#c084fc}
+button.on{background:rgba(168,85,247,.25);border-color:#c084fc;color:#f3e8ff}
 button.cyan.on{background:rgba(56,189,248,.22);border-color:#38bdf8;color:#e0f2fe}
 button.red.on{background:rgba(239,68,68,.24);border-color:#ef4444;color:#fecaca}
 .hud-bot{position:fixed;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;flex-wrap:wrap;z-index:10}
 .time-box{display:flex;align-items:center;gap:8px;flex:1;min-width:260px}
-input[type=range]{flex:1;accent-color:#e879f9;cursor:pointer}
-.moon-pill{font-size:.71rem;font-family:ui-monospace,monospace;color:#fde68a}
-.rooster-btn{text-decoration:none;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.42);color:#fde68a;padding:4px 9px;border-radius:8px;font-size:.7rem;font-weight:700;white-space:nowrap}
-.pause-modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(9,14,26,.95);border:1px solid #38bdf8;border-radius:18px;padding:18px 22px;text-align:center;z-index:30;max-width:320px;width:90%;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+input[type=range]{flex:1;accent-color:#a855f7;cursor:pointer}
+.moon-pill{font-size:.7rem;font-family:ui-monospace,monospace;color:#fde68a}
+.rooster-btn{text-decoration:none;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.42);color:#fde68a;padding:4px 9px;border-radius:8px;font-size:.69rem;font-weight:700;white-space:nowrap}
+.pause-modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(9,14,26,.95);border:1px solid #a855f7;border-radius:18px;padding:18px 22px;text-align:center;z-index:30;max-width:320px;width:90%;box-shadow:0 20px 50px rgba(0,0,0,.7)}
 .pause-modal.show{display:block}
 body.portrait-mode .hud-top{top:8px;left:8px;right:8px;flex-direction:column;gap:6px}
-body.portrait-mode .panel{padding:8px 11px;border-radius:12px;width:100%}
-body.portrait-mode .title{font-size:.8rem}
-body.portrait-mode .sub{font-size:.63rem}
+body.portrait-mode .panel{padding:8px 11px;border-radius:12px;width:100%;max-width:100%}
+body.portrait-mode .title{font-size:.78rem}
+body.portrait-mode .sub{font-size:.62rem}
 body.portrait-mode .curiosity-box,body.portrait-mode .stats{display:none}
-body.portrait-mode.show-details .curiosity-box{display:block;font-size:.65rem}
-body.portrait-mode.show-details .stats{display:flex;gap:6px;font-size:.62rem;margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,.18)}
-body.portrait-mode #dailyVerdictLbl{font-size:.65rem!important;margin-top:5px!important;padding-top:5px!important;gap:6px!important}
+body.portrait-mode.show-details .curiosity-box{display:block;font-size:.64rem}
+body.portrait-mode.show-details .stats{display:flex;gap:6px;font-size:.61rem;margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,.18)}
+body.portrait-mode #dailyVerdictLbl{font-size:.64rem!important;margin-top:5px!important;padding-top:5px!important;gap:6px!important}
 body.portrait-mode .controls{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:6px;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 body.portrait-mode .controls::-webkit-scrollbar{display:none}
-body.portrait-mode .controls button{white-space:nowrap;flex-shrink:0;padding:6px 10px;font-size:.71rem}
+body.portrait-mode .controls button,body.portrait-mode .controls select{white-space:nowrap;flex-shrink:0;padding:6px 10px;font-size:.7rem}
 body.portrait-mode .hud-bot{bottom:8px;left:8px;right:8px}
 body.portrait-mode .time-box{min-width:100%;padding:7px 10px}
 body.portrait-mode .time-box span:first-child{display:none}
 </style>
 </head>
 
-
-
-
-
-
-
-
-
-
-
+<!-- === PARTE 2/10: Interfaz DOM + Bandera 12 Puntos + Controles === -->
 <body>
 <canvas id="sim"></canvas>
 <div id="uiRoot"></div>
-
-
-
-
-
-
 
 <script>
 (function initDOM() {
@@ -85,46 +70,45 @@ body.portrait-mode .time-box span:first-child{display:none}
   const top = mk("div", "hud-top");
   const pInfo = mk("div", "panel");
 
+  const tWrap = mk("div", "title-wrap");
+  const flagBox = mk("div", "kvant-flag");
+  flagBox.title = "Pabellón Nacional Rumptkgest · 12 Puntos";
+  let dotsSvg = "";
+  for (let i = 0; i < 12; i++) {
+    const a = (i * 30 - 90) * Math.PI / 180;
+    dotsSvg += `<circle cx="${(60 + 25 * Math.cos(a)).toFixed(1)}" cy="${(37.5 + 25 * Math.sin(a)).toFixed(1)}" r="3.4" fill="#ffffff"/>`;
+  }
+  flagBox.innerHTML = `<svg viewBox="0 0 120 75" width="100%" height="100%"><rect width="120" height="75" fill="#230a38"/>${dotsSvg}</svg>`;
+  tWrap.appendChild(flagBox);
+
   const title = mk("div", "title");
-  title.appendChild(mk("span", "", "", "🧲 MAGNETO • ESCALA 1:1 (WMM2025 + SHUE + NOAA)"));
+  title.appendChild(mk("span", "", "mainTitleTxt", "🧲 MAGNETO 1:1 • WMM2025 + UNIX-360 + SHUE"));
   const bInfo = mk("button", "", "btnMobileInfo", "📊 Detalles");
   bInfo.style.cssText = "display:none;padding:2px 7px;font-size:.64rem;border-radius:6px;background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.4);color:#e0f2fe";
   bInfo.onclick = () => document.body.classList.toggle("show-details");
   title.appendChild(bInfo);
-  pInfo.appendChild(title);
+  tWrap.appendChild(title);
+  pInfo.appendChild(tWrap);
 
   pInfo.appendChild(mk("div", "sub", "dateLbl", "--"));
 
-
-
-
-  const cur = mk("div", "curiosity-box");
-  cur.appendChild(mk("strong", "", "", "💡 Convención Física Real: "));
-  cur.appendChild(document.createTextNode("Franklin asignó los signos eléctricos a ciegas antes de conocerse el electrón. Bajo flujo real de carga ("));
-  cur.appendChild(mk("strong", "", "", "regla de la mano izquierda"));
-  cur.appendChild(document.createTextNode("), la emisión magnética nace en el "));
-  cur.appendChild(mk("strong", "", "", "Norte Ártico"));
-  cur.appendChild(document.createTextNode(" y cierra en el Sur Antártico."));
+  const cur = mk("div", "curiosity-box", "curiosityTxt");
+  cur.innerHTML = "<strong>💡 Convención Física Corregida (Kvant-Rekt):</strong> Franklin asignó los signos eléctricos a ciegas. Bajo flujo real (<strong>regla de la mano izquierda</strong>), la emisión magnética nace en el <strong>Norte Ártico</strong> y cierra en el <strong>Sur Antártico</strong>.";
   pInfo.appendChild(cur);
 
   const stats = mk("div", "stats");
-  stats.appendChild(mk("span", "mag-em", "", "▲ Emisión (Norte): 85.8°N 139.2°E"));
-  stats.appendChild(mk("span", "mag-in", "", "▼ Entrada (Sur): 63.8°S 135.1°E"));
-  stats.appendChild(mk("span", "mag-eq", "eqMerLbl", "│ Equinoccio: --"));
-  stats.appendChild(mk("span", "mag-sw", "noaaLbl", "🌬️ NOAA: Conectando..."));
+  stats.appendChild(mk("span", "mag-em", "lblNord", "▲ Emisión (N): 85.8°N 139.2°E"));
+  stats.appendChild(mk("span", "mag-in", "lblSud", "▼ Entrada (S): 63.8°S 135.1°E"));
+  stats.appendChild(mk("span", "mag-ux", "uxMerLbl", "│ UNIX 0° (Fijo)"));
+  stats.appendChild(mk("span", "mag-eq", "eqMerLbl", "│ Equinoccio: -- (Δ --°)"));
+  stats.appendChild(mk("span", "", "noaaLbl", "🌬️ NOAA: Conectando..."));
   const sKp = mk("span", "", "kp72Lbl", "⚡ 72h: Kp --"); sKp.style.cssText = "color:#fbbf24;font-weight:700"; stats.appendChild(sKp);
   const sLoc = mk("span", "", "localMagLbl", "🛡️ Escudo: -- µT"); sLoc.style.cssText = "color:#34d399;font-weight:700"; stats.appendChild(sLoc);
   const sMag = mk("span", "", "magCoordLbl", "🌐 Mag: --"); sMag.style.cssText = "color:#a5b4fc;font-weight:700"; stats.appendChild(sMag);
   pInfo.appendChild(stats);
 
-
-
-
-
-
-
   const vd = mk("div", "", "dailyVerdictLbl");
-  vd.style.cssText = "margin-top:6px;padding-top:5px;border-top:1px solid rgba(148,163,184,.16);font-size:.71rem;color:#e2e8f0;display:flex;gap:10px;flex-wrap:wrap";
+  vd.style.cssText = "margin-top:6px;padding-top:5px;border-top:1px solid rgba(148,163,184,.16);font-size:.7rem;color:#e2e8f0;display:flex;gap:10px;flex-wrap:wrap";
   pInfo.appendChild(vd);
   top.appendChild(pInfo);
 
@@ -135,11 +119,20 @@ body.portrait-mode .time-box span:first-child{display:none}
   addBtn("🌕 Luna 60Rₑ", "cyan on", "", () => setZoomPreset(135));
   addBtn("☀️ Sol 1 UA", "cyan", "", () => setZoomPreset(54000));
   addBtn("🧭 Eje Magnético", "on", "btnCam", () => cycleCamMode());
-  addBtn("📍 Mi Punto", "", "btnGps", () => useUserGPS());
+
+  const selJump = mk("select", "", "jumpPreset");
+  selJump.innerHTML = `<option value="">🎯 Saltar a...</option><option value="mty">🇲🇽 Monterrey</option><option value="saa">⚠️ Anomalía SAA</option><option value="np">▲ Polo Norte Mag</option><option value="ux">🟣 Meridiano UNIX 0°</option>`;
+  selJump.onchange = function() { jumpToTarget(this.value); this.value = ""; };
+  pCtrl.appendChild(selJump);
+
+  addBtn("📍 Mi GPS", "", "btnGps", () => useUserGPS());
   addBtn("⚡ Próximo Cruce", "", "", () => jumpNextTailCross());
   addBtn("🧭 Brújula", "", "btnComp", () => togglePhoneCompass());
   addBtn("⏩ 1x Real", "", "btnSpeed", () => cycleSpeed());
   addBtn("☢️ Van Allen", "on", "btnVa", () => toggleVanAllen());
+  addBtn("💍 Anillo Dst", "on", "btnRc", () => toggleRingCurrent());
+  addBtn("🌐 Retícula", "on", "btnGrid", () => toggleGeoGrid());
+  addBtn("⚛️ Kvant-Rekt", "", "btnLore", () => toggleKvantMode());
   addBtn("📡 Explorador", "", "btnScan", () => toggleMagSensor());
   addBtn("🧘 Pausa 2m", "", "", () => openPauseModal());
   addBtn("📤", "", "btnShare", () => shareMagneto());
@@ -148,45 +141,59 @@ body.portrait-mode .time-box span:first-child{display:none}
   root.appendChild(top);
 
   const pModal = mk("div", "pause-modal", "pauseModal");
-  const pT = mk("div", "", "", "🧘 Pausa Geomagnética (2 min)"); pT.style.cssText = "font-size:1.05rem;font-weight:800;color:#38bdf8;margin-bottom:6px"; pModal.appendChild(pT);
+  const pT = mk("div", "", "", "🧘 Pausa Geomagnética (2 min)"); pT.style.cssText = "font-size:1.05rem;font-weight:800;color:#c084fc;margin-bottom:6px"; pModal.appendChild(pT);
   const pD = mk("div", "", "", "Respira profundo, aparta la vista de la pantalla y ubica dónde está el Sol real en este instante."); pD.style.cssText = "font-size:.76rem;color:#cbd5e1;margin-bottom:10px;line-height:1.4"; pModal.appendChild(pD);
-  const pC = mk("div", "", "pauseTimerTxt", "02:00"); pC.style.cssText = "font-size:2rem;font-weight:800;color:#f5d0fe;font-family:ui-monospace,monospace;margin-bottom:12px"; pModal.appendChild(pC);
+  const pC = mk("div", "", "pauseTimerTxt", "02:00"); pC.style.cssText = "font-size:2rem;font-weight:800;color:#f3e8ff;font-family:ui-monospace,monospace;margin-bottom:12px"; pModal.appendChild(pC);
   const pB = mk("button", "on", "", "Cerrar"); pB.style.padding = "7px 14px"; pB.onclick = () => closePauseModal(); pModal.appendChild(pB);
   root.appendChild(pModal);
 
   const bot = mk("div", "hud-bot");
   const tBox = mk("div", "panel time-box");
-  const tLbl = mk("span", "", "", "📅 Doble clic = Anclar Equinoccio • Rueda = Zoom:"); tLbl.style.cssText = "font-size:.7rem;color:#94a3b8;font-weight:700"; tBox.appendChild(tLbl);
+  const tLbl = mk("span", "", "", "📅 Clic globo = Anclar Sonda • Doble clic = Equinoccio:"); tLbl.style.cssText = "font-size:.69rem;color:#94a3b8;font-weight:700"; tBox.appendChild(tLbl);
   const rng = mk("input", "", "dayRange"); rng.type = "range"; rng.min = "-15"; rng.max = "15"; rng.step = "0.1"; rng.value = "0";
   rng.oninput = function() { scrubDays(this.value); };
   tBox.appendChild(rng);
   tBox.appendChild(mk("span", "moon-pill", "moonStatus", "🌕 --"));
-  const rLink = mk("a", "rooster-btn", "roosterLink", "🐓 Reloj Solar (Rooster)");
+  const rLink = mk("a", "rooster-btn", "roosterLink", "🐓 Reloj Solar");
   rLink.target = "_blank";
   tBox.appendChild(rLink);
   bot.appendChild(tBox);
   root.appendChild(bot);
 })();
 
+
+<!-- === PARTE 3/10: Motores WMM2025, Deriva Polar y UNIX-360 === -->
 const WMM2025 = (() => {
-  const COEFFS = new Array(
-    new Array(1,0,-29351.8,0.0,12.0,0.0), new Array(1,1,-1410.8,4545.4,9.7,-21.5),
-    new Array(2,0,-2556.6,0.0,-11.6,0.0), new Array(2,1,2951.1,-3133.6,-5.2,-27.7),
-    new Array(2,2,1649.3,-815.1,-8.0,-12.1), new Array(3,0,1361.0,0.0,-1.3,0.0),
-    new Array(3,1,-2404.1,-56.6,-4.2,4.0), new Array(3,2,1243.8,237.5,0.4,-0.3),
-    new Array(3,3,453.6,-549.5,-15.6,-4.1), new Array(4,0,895.0,0.0,-1.6,0.0),
-    new Array(4,1,799.5,278.6,-2.4,-1.1), new Array(4,2,55.7,-133.9,-6.0,4.1),
-    new Array(4,3,-281.1,212.0,5.6,1.6), new Array(4,4,12.1,-375.6,-7.0,-4.4)
+  const COEFFS = Array.of(
+    Array.of(1,0,-29351.8,0.0,12.0,0.0), Array.of(1,1,-1410.8,4545.4,9.7,-21.5),
+    Array.of(2,0,-2556.6,0.0,-11.6,0.0), Array.of(2,1,2951.1,-3133.6,-5.2,-27.7),
+    Array.of(2,2,1649.3,-815.1,-8.0,-12.1), Array.of(3,0,1361.0,0.0,-1.3,0.0),
+    Array.of(3,1,-2404.1,-56.6,-4.2,4.0), Array.of(3,2,1243.8,237.5,0.4,-0.3),
+    Array.of(3,3,453.6,-549.5,-15.6,-4.1), Array.of(4,0,895.0,0.0,-1.6,0.0),
+    Array.of(4,1,799.5,278.6,-2.4,-1.1), Array.of(4,2,55.7,-133.9,-6.0,4.1),
+    Array.of(4,3,-281.1,212.0,5.6,1.6), Array.of(4,4,12.1,-375.6,-7.0,-4.4)
+  );
+
+  const NORTH_POLE_HISTORY = Array.of(
+    Array.of(70.1, -96.5), Array.of(70.5, -96.2), Array.of(73.9, -100.9), Array.of(75.9, -101.0),
+    Array.of(78.5, -104.0), Array.of(81.0, -109.6), Array.of(83.1, -117.8), Array.of(85.0, -132.6),
+    Array.of(86.5, 164.0), Array.of(86.0, 142.0), Array.of(85.8, 139.2)
   );
 
   function getMagneticPoles(yrFrac) {
     const dt = yrFrac - 2025.0;
-    return { sLat: -63.82 + 0.04 * dt, sLon: 135.12 - 0.14 * dt, nLat: 85.78 - 0.06 * dt, nLon: 139.20 - 1.35 * dt };
+    return {
+      sLat: -63.82 + 0.04 * dt,
+      sLon: 135.12 - 0.14 * dt,
+      nLat: 85.78 - 0.06 * dt,
+      nLon: 139.20 - 1.35 * dt,
+      history: NORTH_POLE_HISTORY
+    };
   }
 
-  function fieldECEF(x, y, z, yrFrac = 2026.93) {
+  function fieldECEF(x, y, z, yrFrac = 2026.95) {
     const r = Math.hypot(x, y, z);
-    if (r < 0.85) return new Array(0, 0, 0);
+    if (r < 0.85) return Array.of(0, 0, 0);
     const dt = yrFrac - 2025.0;
     const theta = Math.acos(Math.max(-1, Math.min(1, z / r)));
     const phi = Math.atan2(y, x);
@@ -225,17 +232,26 @@ const WMM2025 = (() => {
     }
 
     const cosP = Math.cos(phi), sinP = Math.sin(phi);
-    return new Array((Br * sinT + Bt * cosT) * cosP - Bp * sinP, (Br * sinT + Bt * cosT) * sinP + Bp * cosP, Br * cosT - Bt * sinT);
+    return Array.of(
+      (Br * sinT + Bt * cosT) * cosP - Bp * sinP,
+      (Br * sinT + Bt * cosT) * sinP + Bp * cosP,
+      Br * cosT - Bt * sinT
+    );
   }
 
-    function getLocalMetrics(latDeg, lonDeg, yrFrac = 2026.93, sw = { speedKms: 415, bzNt: -1.4 }, sunECI = new Array(1, 0, 0), gmst = 0) {
+  function getLocalMetrics(latDeg, lonDeg, yrFrac = 2026.95, sw = { speedKms: 415, bzNt: -1.4 }, sunECI = Array.of(1, 0, 0), gmst = 0) {
     const la = latDeg * Math.PI / 180, lo = lonDeg * Math.PI / 180;
     const sinLa = Math.sin(la), cosLa = Math.cos(la), sinLo = Math.sin(lo), cosLo = Math.cos(lo);
     const b = fieldECEF(cosLa * cosLo, cosLa * sinLo, sinLa, yrFrac);
     const bx = b.at(0), by = b.at(1), bz = b.at(2);
+
     const X_north = -sinLa * cosLo * bx - sinLa * sinLo * by + cosLa * bz;
     const Y_east  = -sinLo * bx + cosLo * by;
+    const Z_down  = -cosLa * cosLo * bx - cosLa * sinLo * by - sinLa * bz;
+    const H_horiz = Math.hypot(X_north, Y_east);
+
     const declDeg = Math.atan2(Y_east, X_north) * 180 / Math.PI;
+    const inclDeg = Math.atan2(Z_down, H_horiz) * 180 / Math.PI;
 
     const bzSouth = Math.min(0, sw.bzNt);
     const dstUt = (bzSouth * (sw.speedKms / 400) * 18 - (sw.speedKms - 400) * 0.04) / 1000;
@@ -248,7 +264,6 @@ const WMM2025 = (() => {
     const magLat = Math.asin(Math.max(-1, Math.min(1, sinMagLat))) * 180 / Math.PI;
     const magLon = Math.atan2(cosLa * Math.sin(lo - pLo), cosLa * Math.sin(pLa) * Math.cos(lo - pLo) - sinLa * Math.cos(pLa)) * 180 / Math.PI;
 
-    // Hora Local Magnética (MLT) respecto al Sol
     const cg = Math.cos(gmst), sg = Math.sin(gmst);
     const sunECEF_X = sunECI.at(0) * cg + sunECI.at(1) * sg;
     const sunECEF_Y = -sunECI.at(0) * sg + sunECI.at(1) * cg;
@@ -256,7 +271,7 @@ const WMM2025 = (() => {
     const sunMagLon = Math.atan2(Math.sin(sunLonRad - pLo), Math.sin(pLa) * Math.cos(sunLonRad - pLo)) * 180 / Math.PI;
     const mltHours = (((magLon - sunMagLon) / 15) + 12 + 48) % 24;
 
-    return { declDeg, intensityUt, dstUt, auroraLat, magLat, magLon, mltHours };
+    return { declDeg, inclDeg, intensityUt, dstUt, auroraLat, magLat, magLon, mltHours };
   }
 
   function getFieldMag(posECI, gmst, yrFrac) {
@@ -270,12 +285,13 @@ const WMM2025 = (() => {
 
 const EquinoxMeridian = (() => {
   const cache = {};
-  const L0 = new Array(
-    new Array(3341656,4.6692568,6283.07585),new Array(34894,4.6261,12566.1517),new Array(3497,2.7441,5753.3849),
-    new Array(3418,2.8289,3.5231),new Array(3136,3.6277,77713.7715),new Array(2676,4.4181,7860.4194),
-    new Array(2343,6.1352,3930.2097),new Array(1324,0.7425,11506.7698),new Array(1273,2.0371,529.691)
+  const MESES_UX = Array.of("Unario","Binario","Ternario","Cuaternario","Quinario","Senario","Septenario","Octonario","Novenario","Decenario","Undecenario","Duodenario");
+  const L0 = Array.of(
+    Array.of(3341656,4.6692568,6283.07585),Array.of(34894,4.6261,12566.1517),Array.of(3497,2.7441,5753.3849),
+    Array.of(3418,2.8289,3.5231),Array.of(3136,3.6277,77713.7715),Array.of(2676,4.4181,7860.4194),
+    Array.of(2343,6.1352,3930.2097),Array.of(1324,0.7425,11506.7698),Array.of(1273,2.0371,529.691)
   );
-  const L1 = new Array(new Array(206059,2.678235,6283.07585),new Array(4303,2.6351,12566.1517));
+  const L1 = Array.of(Array.of(206059,2.678235,6283.07585),Array.of(4303,2.6351,12566.1517));
 
   function getYearMeridianLon(gYr) {
     if (cache[gYr] !== undefined) return cache[gYr];
@@ -305,11 +321,22 @@ const EquinoxMeridian = (() => {
     return ((l1 + df * yFrac + 540) % 360) - 180;
   }
 
-  return { getSmoothLon };
+  function getUnix360Info(ms) {
+    const dias = Math.floor(ms / 86400000);
+    const c = Math.floor(dias / 360);
+    const doy = ((dias % 360) + 360) % 360;
+    const m = Math.floor(doy / 30) + 1;
+    const d = (doy % 30) + 1;
+    const yearsSince1970 = dias / 365.2422;
+    const precDeg = (yearsSince1970 * 50.29) / 3600;
+    return { code: `C${c}.${m}.${d}`, month: MESES_UX.at(m - 1), precDeg };
+  }
+
+  return { getSmoothLon, getUnix360Info };
 })();
 
 
-
+<!-- === PARTE 4/10: AstroMagneto (Órbitas, Shue 1998, RK45) y NOAA Live === -->
 const AstroMagneto = (() => {
   const DEG = Math.PI / 180;
 
@@ -331,7 +358,7 @@ const AstroMagneto = (() => {
     const eEarth = 0.016708634 - 0.000042037 * t;
     const aSunRE = 23454.8;
     const rSunRE = ((1.000001018 * (1 - eEarth * eEarth)) / (1 + eEarth * Math.cos(Ms + C))) * aSunRE;
-    const sunECI = new Array(Math.cos(appLonSun), Math.sin(appLonSun) * Math.cos(eps), Math.sin(appLonSun) * Math.sin(eps));
+    const sunECI = Array.of(Math.cos(appLonSun), Math.sin(appLonSun) * Math.cos(eps), Math.sin(appLonSun) * Math.sin(eps));
 
     const eclDeg = ((appLonSun / DEG) % 360 + 360) % 360;
     const fromAutumnDeg = (eclDeg - 180 + 360) % 360;
@@ -343,7 +370,7 @@ const AstroMagneto = (() => {
       const nu = (k / 72) * Math.PI * 2;
       const rOrb = ((1.000001018 * (1 - eEarth * eEarth)) / (1 + eEarth * Math.cos(nu))) * aSunRE;
       const lam = periLon + nu;
-      earthOrbitRing.push(new Array(rOrb * Math.cos(lam), rOrb * Math.sin(lam) * Math.cos(eps), rOrb * Math.sin(lam) * Math.sin(eps)));
+      earthOrbitRing.push(Array.of(rOrb * Math.cos(lam), rOrb * Math.sin(lam) * Math.cos(eps), rOrb * Math.sin(lam) * Math.sin(eps)));
     }
 
     const Lm = ((218.3165 + 481267.8813 * t) % 360) * DEG;
@@ -355,10 +382,9 @@ const AstroMagneto = (() => {
     const latM = (5.145 * Math.sin(F) + 0.173 * Math.sin(2 * D - F)) * DEG;
     const rMoonRE = (60.27 + 0.000000599 * t) - 3.28 * Math.cos(Mm) - 0.58 * Math.cos(2 * D - Mm);
 
-
     const moonPosAt = (lAngle, bAngle) => {
       const xe = Math.cos(bAngle) * Math.cos(lAngle), ye = Math.cos(bAngle) * Math.sin(lAngle), ze = Math.sin(bAngle);
-      return new Array(xe, ye * Math.cos(eps) - ze * Math.sin(eps), ye * Math.sin(eps) + ze * Math.cos(eps));
+      return Array.of(xe, ye * Math.cos(eps) - ze * Math.sin(eps), ye * Math.sin(eps) + ze * Math.cos(eps));
     };
 
     const moonECI = moonPosAt(lonM, latM);
@@ -366,15 +392,14 @@ const AstroMagneto = (() => {
     for (let k = 0; k <= 64; k++) {
       const a = (k / 64) * Math.PI * 2;
       const u = moonPosAt(lonM + a, (5.145 * Math.sin(F + a)) * DEG);
-      orbitRing.push(new Array(u.at(0) * rMoonRE, u.at(1) * rMoonRE, u.at(2) * rMoonRE));
+      orbitRing.push(Array.of(u.at(0) * rMoonRE, u.at(1) * rMoonRE, u.at(2) * rMoonRE));
     }
 
     return { gmst, sunECI, rSunRE, earthOrbitRing, autumnDay365, moonECI, orbitRing, rMoonRE, latEclDeg: latM / DEG };
   }
 
-  // Modelo de Magnetopausa de Shue et al. (1998): distancia frontal R0 en R_E según Pdyn y Bz
   function getShueStandOff(sw) {
-    const pdyn = Math.max(0.4, 1.6726e-6 * sw.densityPcm3 * sw.speedKms * sw.speedKms); // nPa
+    const pdyn = Math.max(0.4, 1.6726e-6 * sw.densityPcm3 * sw.speedKms * sw.speedKms);
     const r0 = (10.22 + 1.29 * Math.tanh(0.184 * (sw.bzNt + 8.14))) * Math.pow(pdyn, -1 / 6.6);
     return { r0: Math.max(6.2, Math.min(13.5, r0)), pdyn };
   }
@@ -411,16 +436,16 @@ const AstroMagneto = (() => {
         bz += tz * bMag * 0.35 * dayPush;
       }
     }
-    return new Array(bx, by, bz);
+    return Array.of(bx, by, bz);
   }
 
   function traceLineRK45(seedECI, dirSign, gmst, sunECI, yrFrac, maxSteps = 135) {
-    const pts = new Array(new Array(seedECI.at(0), seedECI.at(1), seedECI.at(2)));
-    let p = new Array(seedECI.at(0), seedECI.at(1), seedECI.at(2));
+    const pts = Array.of(Array.of(seedECI.at(0), seedECI.at(1), seedECI.at(2)));
+    let p = Array.of(seedECI.at(0), seedECI.at(1), seedECI.at(2));
     const unitB = (pt) => {
       const b = fieldECI(pt, gmst, sunECI, yrFrac);
       const m = Math.hypot(b.at(0), b.at(1), b.at(2)) || 1;
-      return new Array((b.at(0) / m) * dirSign, (b.at(1) / m) * dirSign, (b.at(2) / m) * dirSign);
+      return Array.of((b.at(0) / m) * dirSign, (b.at(1) / m) * dirSign, (b.at(2) / m) * dirSign);
     };
     for (let i = 0; i < maxSteps; i++) {
       const px = p.at(0), py = p.at(1), pz = p.at(2);
@@ -430,10 +455,10 @@ const AstroMagneto = (() => {
       if (r > 72.0 || dotTail < -12.0) break;
       const h = Math.min(1.1, Math.max(0.04, 0.065 * r));
       const k1 = unitB(p);
-      const k2 = unitB(new Array(px + h * 0.5 * k1.at(0), py + h * 0.5 * k1.at(1), pz + h * 0.5 * k1.at(2)));
-      const k3 = unitB(new Array(px + h * 0.5 * k2.at(0), py + h * 0.5 * k2.at(1), pz + h * 0.5 * k2.at(2)));
-      const k4 = unitB(new Array(px + h * k3.at(0), py + h * k3.at(1), pz + h * k3.at(2)));
-      p = new Array(
+      const k2 = unitB(Array.of(px + h * 0.5 * k1.at(0), py + h * 0.5 * k1.at(1), pz + h * 0.5 * k1.at(2)));
+      const k3 = unitB(Array.of(px + h * 0.5 * k2.at(0), py + h * 0.5 * k2.at(1), pz + h * 0.5 * k2.at(2)));
+      const k4 = unitB(Array.of(px + h * k3.at(0), py + h * k3.at(1), pz + h * k3.at(2)));
+      p = Array.of(
         px + (h / 6) * (k1.at(0) + 2 * k2.at(0) + 2 * k3.at(0) + k4.at(0)),
         py + (h / 6) * (k1.at(1) + 2 * k2.at(1) + 2 * k3.at(1) + k4.at(1)),
         pz + (h / 6) * (k1.at(2) + 2 * k2.at(2) + 2 * k3.at(2) + k4.at(2))
@@ -451,13 +476,13 @@ const SpaceWeather = (() => {
 
   async function fetchNOAA() {
     try {
-      const h = ["services", "swpc", "noaa", "gov"].join(".");
+      const h = Array.of("services", "swpc", "noaa", "gov").join(".");
       const base = "https://" + h + "/products/";
-      const [pRes, mRes, kRes] = await Promise.allSettled([
+      const [pRes, mRes, kRes] = await Promise.allSettled(Array.of(
         fetch(base + "solar-wind/plasma-1-day.json"),
         fetch(base + "solar-wind/mag-1-day.json"),
         fetch(base + "noaa-planetary-k-index-forecast.json")
-      ]);
+      ));
       if (pRes.status === "fulfilled" && pRes.value.ok) {
         const pData = await pRes.value.json();
         for (let i = pData.length - 1; i >= 1; i--) {
@@ -490,7 +515,7 @@ const SpaceWeather = (() => {
     const storm = bzNt < -5 || speedKms > 580;
     const gLvl = maxKp72 >= 7 ? "Tormenta G3+" : maxKp72 >= 5 ? "Tormenta G1-G2" : "Calma";
     const shue = AstroMagneto.getShueStandOff({ speedKms, densityPcm3, bzNt });
-    document.getElementById("noaaLbl").textContent = `${storm ? "⚡" : "🌬️"} NOAA${live ? " LIVE" : ""}: ${Math.round(speedKms)} km/s • Bz ${bzNt >= 0 ? "+" : ""}${bzNt.toFixed(1)} nT • Magnetopausa: ${shue.r0.toFixed(1)} Rₑ`;
+    document.getElementById("noaaLbl").textContent = `${storm ? "⚡" : "🌬️"} NOAA${live ? " LIVE" : ""}: ${Math.round(speedKms)} km/s • Bz ${bzNt >= 0 ? "+" : ""}${bzNt.toFixed(1)} nT • MP: ${shue.r0.toFixed(1)} Rₑ`;
     document.getElementById("kp72Lbl").textContent = `⚡ 72h: Máx Kp ${maxKp72.toFixed(1)} (${gLvl} • Pico ${peakTimeStr})`;
   }
 
@@ -500,36 +525,70 @@ const SpaceWeather = (() => {
 })();
 
 
-const LANDMASSES = new Array(
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","-165,65 -140,70 -110,72 -85,70 -65,60 -55,48 -70,42 -80,25 -90,15 -80,8 -85,12 -105,20 -118,32 -125,48 -145,60"),
-  new Array("rgba(217,119,6,.55)","rgba(251,191,36,.5)","-115,32 -104,34 -100,24 -110,23"),
-  new Array("rgba(241,245,249,.88)","rgba(186,230,253,.9)","-50,62 -42,60 -22,68 -20,82 -48,83 -58,76"),
-  new Array("rgba(34,197,94,.55)","rgba(134,239,172,.6)","-78,10 -62,10 -50,2 -35,-6 -40,-22 -55,-38 -68,-54 -74,-45 -78,-15 -81,-4"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","-10,36 0,43 10,45 25,42 35,55 25,65 10,60 -5,50"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","-8,51 -5,58 1,57 1,51"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","-15,32 10,36 32,30 48,12 40,-15 28,-34 16,-32 10,-5 -5,6 -16,15"),
-  new Array("rgba(217,119,6,.62)","rgba(251,191,36,.55)","-14,18 12,15 32,18 35,30 8,32 -12,28"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","44,-13 50,-15 47,-25 43,-24"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","35,55 65,70 115,72 155,66 175,65 145,50 135,35 120,22 105,10 98,16 88,22 78,8 68,24 55,25 40,38"),
-  new Array("rgba(217,119,6,.6)","rgba(251,191,36,.55)","36,30 55,28 58,15 43,13"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","131,32 140,36 145,44 141,45 135,36"),
-  new Array("rgba(217,119,6,.58)","rgba(251,191,36,.55)","115,-22 132,-12 145,-15 152,-28 148,-38 130,-34 115,-34"),
-  new Array("rgba(34,197,94,.52)","rgba(134,239,172,.6)","172,-35 178,-38 174,-42 168,-46 167,-44"),
-  new Array("rgba(241,245,249,.92)","rgba(186,230,253,.95)","-180,-68 -120,-71 -60,-68 0,-67 60,-66 120,-66 180,-68 180,-90 -180,-90"),
-  new Array("rgba(241,245,249,.85)","rgba(186,230,253,.9)","-180,73 -90,75 0,76 90,74 180,73 180,90 -180,90")
+<!-- === PARTE 5/10: Geografía HD (Continentes, Islas, Relieve y Ciudades Nocturnas) === -->
+const LANDMASSES = Array.of(
+  Array.of("rgba(34,197,94,.56)","rgba(134,239,172,.68)","-166,65 -152,71 -136,70 -124,72 -106,74 -85,73 -76,63 -88,56 -78,52 -64,60 -55,48 -67,44 -76,35 -80,25 -82,29 -89,30 -97,26 -96,19 -91,18 -87,21 -83,15 -79,9 -84,10 -93,15 -105,20 -110,24 -114,31 -110,23 -112,24 -117,32 -123,40 -125,49 -138,59 -152,60 -162,56"),
+  Array.of("rgba(34,197,94,.6)","rgba(134,239,172,.7)","-85,22 -79,23 -74,20 -78,20 -84,21"),
+  Array.of("rgba(34,197,94,.6)","rgba(134,239,172,.7)","-74,19 -69,19 -69,18 -74,18"),
+  Array.of("rgba(241,245,249,.9)","rgba(186,230,253,.95)","-51,61 -43,60 -36,66 -22,70 -18,77 -23,82 -44,83 -57,76 -54,68"),
+  Array.of("rgba(203,213,225,.82)","rgba(186,230,253,.9)","-24,64 -18,66 -13,65 -16,63 -22,63"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","-78,10 -71,12 -61,10 -50,2 -42,-3 -35,-6 -38,-14 -41,-22 -48,-28 -54,-34 -58,-36 -63,-41 -66,-48 -68,-55 -73,-53 -75,-46 -72,-35 -71,-20 -76,-14 -81,-5 -79,3"),
+  Array.of("rgba(34,197,94,.56)","rgba(134,239,172,.68)","-9,37 -9,43 -2,43 3,43 7,44 12,44 16,38 14,41 12,45 19,42 23,37 26,41 29,45 38,46 30,54 22,55 14,54 10,57 8,54 2,51 -4,48 -2,44 -9,37"),
+  Array.of("rgba(34,197,94,.56)","rgba(134,239,172,.68)","5,59 10,63 16,69 26,71 31,70 28,65 21,60 18,56 13,56 10,59"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","-6,50 -5,55 -3,58 0,57 2,52 -2,50"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","-10,52 -9,55 -6,54 -6,52"),
+  Array.of("rgba(34,197,94,.54)","rgba(134,239,172,.65)","-17,15 -13,27 -6,35 3,37 11,37 12,33 20,32 32,31 35,28 43,12 51,12 48,4 41,-3 40,-15 35,-25 28,-33 20,-35 17,-29 14,-17 12,-6 9,4 3,6 -7,5 -16,11"),
+  Array.of("rgba(217,119,6,.56)","rgba(251,191,36,.52)","-15,18 10,16 32,19 34,30 10,32 -12,28"),
+  Array.of("rgba(217,119,6,.58)","rgba(251,191,36,.55)","35,30 48,30 56,26 59,22 53,15 44,13 39,21"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.68)","44,-13 50,-15 48,-25 43,-24"),
+  Array.of("rgba(34,197,94,.54)","rgba(134,239,172,.65)","29,42 40,43 52,38 66,42 82,55 105,66 135,68 165,66 178,65 162,55 156,51 160,59 142,54 135,43 129,35 126,38 122,40 118,38 122,31 118,24 109,20 108,12 103,2 99,14 93,21 88,22 80,8 73,19 68,24 58,25 48,30 36,36"),
+  Array.of("rgba(34,197,94,.6)","rgba(134,239,172,.72)","130,31 136,34 141,38 145,44 140,44 137,37 131,34"),
+  Array.of("rgba(34,197,94,.62)","rgba(134,239,172,.75)","120,22 122,25 121,25 120,22"),
+  Array.of("rgba(34,197,94,.6)","rgba(134,239,172,.72)","120,18 122,14 126,7 123,6 119,10"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","96,5 105,-5 103,-6 95,4"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","106,-6 114,-8 114,-7 106,-5"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","109,1 117,6 118,-3 111,-3"),
+  Array.of("rgba(34,197,94,.58)","rgba(134,239,172,.7)","132,-2 141,-3 149,-10 142,-9 133,-5"),
+  Array.of("rgba(217,119,6,.56)","rgba(251,191,36,.55)","114,-22 122,-17 131,-12 136,-13 142,-11 149,-21 153,-28 150,-37 141,-38 136,-34 129,-32 116,-35 114,-27"),
+  Array.of("rgba(34,197,94,.6)","rgba(134,239,172,.72)","172,-35 178,-38 174,-42 168,-46 167,-43"),
+  Array.of("rgba(241,245,249,.94)","rgba(186,230,253,.96)","-180,-68 -130,-72 -75,-67 -58,-64 -30,-71 0,-69 45,-67 90,-66 135,-66 170,-71 180,-72 180,-90 -180,-90"),
+  Array.of("rgba(241,245,249,.86)","rgba(186,230,253,.9)","-180,75 -90,77 0,78 90,76 180,75 180,90 -180,90")
 );
 
-const STARS = Array.from({ length: 160 }, (_, i) => {
+const MOUNTAIN_RANGES = Array.of(
+  "-122,56 -115,49 -110,41 -106,34 -102,24 -98,19",
+  "-75,8 -77,-5 -73,-15 -69,-24 -70,-35 -71,-48",
+  "6,46 11,47 16,46 24,44",
+  "74,35 82,31 90,28 97,29"
+);
+
+const NIGHT_CITIES = Array.of(
+  Array.of(25.7,-100.3),Array.of(19.4,-99.1),Array.of(34.0,-118.2),Array.of(40.7,-74.0),Array.of(41.9,-87.6),Array.of(29.8,-95.4),Array.of(43.7,-79.4),
+  Array.of(-23.5,-46.6),Array.of(-34.6,-58.4),Array.of(-12.0,-77.0),Array.of(4.7,-74.1),Array.of(-33.4,-70.7),
+  Array.of(51.5,-0.1),Array.of(48.9,2.3),Array.of(40.4,-3.7),Array.of(52.5,13.4),Array.of(41.9,12.5),Array.of(55.8,37.6),Array.of(41.0,29.0),
+  Array.of(30.0,31.2),Array.of(6.5,3.4),Array.of(-26.2,28.0),Array.of(-1.3,36.8),
+  Array.of(28.6,77.2),Array.of(19.1,72.9),Array.of(22.6,88.4),Array.of(13.8,100.5),Array.of(1.3,103.8),Array.of(-6.2,106.8),
+  Array.of(39.9,116.4),Array.of(31.2,121.5),Array.of(22.3,114.2),Array.of(37.6,127.0),Array.of(35.7,139.7),Array.of(34.7,135.5),
+  Array.of(-33.9,151.2),Array.of(-37.8,145.0)
+);
+
+const STARS = Array.from({ length: 180 }, (_, i) => {
   const th = ((i * 137.508) % 360) * Math.PI / 180;
-  const z = ((i * 2 + 1) / 160) - 1;
+  const z = ((i * 2 + 1) / 180) - 1;
   const r = Math.sqrt(Math.max(0, 1 - z * z));
-  return new Array(r * Math.cos(th), r * Math.sin(th), z, (i % 3 === 0 ? 1.4 : 0.85));
+  return Array.of(r * Math.cos(th), r * Math.sin(th), z, (i % 3 === 0 ? 1.45 : 0.85));
 });
 
+
+<!-- === PARTE 6/10 (Mitad 1): Cámara 3D, Sonda Anclable y Navegación === -->
 const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
 let isPortrait = window.innerHeight > window.innerWidth;
 let simOffsetMs = 0, speedMult = 1, camMode = 0, lastFrame = performance.now(), camDistRE = isPortrait ? 210.0 : 135.0;
-let dragYaw = 0, dragPitch = 0, isDragging = false, lastMX = 0, lastMY = 0;
+let dragYaw = 0, dragPitch = 0, isDragging = false, downX = 0, downY = 0, lastMX = 0, lastMY = 0;
+let lockedProbe = null;
+let lastCamState = null;
+let kvantLoreMode = false;
+let showVanAllen = true, showRingCurr = true, showGeoGrid = true;
 
 function checkOrientationLayout() {
   isPortrait = window.innerHeight > window.innerWidth;
@@ -540,26 +599,53 @@ function checkOrientationLayout() {
 checkOrientationLayout();
 window.addEventListener("resize", checkOrientationLayout);
 
-canvas.addEventListener("pointerdown", e => { isDragging = true; lastMX = e.clientX; lastMY = e.clientY; });
+canvas.addEventListener("pointerdown", e => {
+  isDragging = true;
+  downX = lastMX = e.clientX;
+  downY = lastMY = e.clientY;
+});
 window.addEventListener("pointermove", e => {
   if (!isDragging) return;
   dragYaw += (e.clientX - lastMX) * 0.007;
   dragPitch = Math.max(-1.3, Math.min(1.3, dragPitch + (e.clientY - lastMY) * 0.007));
   lastMX = e.clientX; lastMY = e.clientY;
 });
-window.addEventListener("pointerup", () => { isDragging = false; });
-canvas.addEventListener("wheel", e => { e.preventDefault(); camDistRE = Math.max(2.6, Math.min(90000, camDistRE * (e.deltaY > 0 ? 1.14 : 0.87))); }, { passive: false });
+window.addEventListener("pointerup", e => {
+  if (isDragging && Math.hypot(e.clientX - downX, e.clientY - downY) < 6 && lastCamState) {
+    const sx = e.clientX * devicePixelRatio, sy = e.clientY * devicePixelRatio;
+    const { ex, ey, drawR, cam, gmst } = lastCamState;
+    const dxP = (sx - ex) / drawR, dyP = -(sy - ey) / drawR;
+    const r2 = dxP * dxP + dyP * dyP;
+    if (r2 <= 1.0 && drawR > 18 * devicePixelRatio) {
+      const dzP = Math.sqrt(Math.max(0, 1.0 - r2));
+      const hitECI = Array.of(
+        dxP * cam.ux.at(0) + dyP * cam.uy.at(0) + dzP * cam.uz.at(0),
+        dxP * cam.ux.at(1) + dyP * cam.uy.at(1) + dzP * cam.uz.at(1),
+        dxP * cam.ux.at(2) + dyP * cam.uy.at(2) + dzP * cam.uz.at(2)
+      );
+      const geo = eciToLatLon(hitECI, gmst);
+      lockedProbe = { lat: geo.lat, lon: geo.lon, label: "SONDA" };
+    } else {
+      lockedProbe = null;
+    }
+  }
+  isDragging = false;
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  camDistRE = Math.max(2.6, Math.min(90000, camDistRE * (e.deltaY > 0 ? 1.14 : 0.87)));
+}, { passive: false });
 
 let pinchStartDist = 0, pinchStartZoom = camDistRE;
 canvas.addEventListener("touchstart", e => {
   if (e.touches.length === 2) {
-    pinchStartDist = Math.hypot(e.touches.at(0).clientX - e.touches.at(1).clientX, e.touches.at(0).clientY - e.touches.at(1).clientY);
+    pinchStartDist = Math.hypot(e.touches.item(0).clientX - e.touches.item(1).clientX, e.touches.item(0).clientY - e.touches.item(1).clientY);
     pinchStartZoom = camDistRE;
   }
 }, { passive: true });
 canvas.addEventListener("touchmove", e => {
   if (e.touches.length === 2 && pinchStartDist > 0) {
-    const curDist = Math.hypot(e.touches.at(0).clientX - e.touches.at(1).clientX, e.touches.at(0).clientY - e.touches.at(1).clientY);
+    const curDist = Math.hypot(e.touches.item(0).clientX - e.touches.item(1).clientX, e.touches.item(0).clientY - e.touches.item(1).clientY);
     camDistRE = Math.max(2.6, Math.min(90000, pinchStartZoom * (pinchStartDist / Math.max(10, curDist))));
   }
 }, { passive: true });
@@ -580,53 +666,89 @@ function updateCamBtn() {
   else if (camMode === 1) { b.textContent = "🌍 Eje Geográfico"; }
   else { b.classList.add("red", "on"); b.textContent = "🎯 Anclada: Equinoccio"; }
 }
+function jumpToTarget(code) {
+  if (!code) return;
+  const curMs = Date.now() + simOffsetMs, dObj = new Date(curMs);
+  const yrFrac = dObj.getUTCFullYear() + (dObj.getUTCMonth() * 30.4 + dObj.getUTCDate()) / 365.25;
+  const poles = WMM2025.getMagneticPoles(yrFrac);
+  if (code === "mty") lockedProbe = { lat: 25.68, lon: -100.31, label: "MONTERREY" };
+  else if (code === "saa") lockedProbe = { lat: -26.0, lon: -45.0, label: "ANOMALÍA SAA" };
+  else if (code === "np") lockedProbe = { lat: poles.nLat, lon: poles.nLon, label: "POLO NORTE MAG" };
+  else if (code === "ux") lockedProbe = { lat: 0.0, lon: 0.0, label: "MERIDIANO UNIX 0°" };
+  if (camDistRE > 8) camDistRE = 3.8;
+}
+function toggleVanAllen() { showVanAllen = !showVanAllen; document.getElementById("btnVa").classList.toggle("on", showVanAllen); }
+function toggleRingCurrent() { showRingCurr = !showRingCurr; document.getElementById("btnRc").classList.toggle("on", showRingCurr); }
+function toggleGeoGrid() { showGeoGrid = !showGeoGrid; document.getElementById("btnGrid").classList.toggle("on", showGeoGrid); }
+function toggleKvantMode() {
+  kvantLoreMode = !kvantLoreMode;
+  document.getElementById("btnLore").classList.toggle("on", kvantLoreMode);
+  document.getElementById("mainTitleTxt").textContent = kvantLoreMode
+    ? "⚛️ KVANT-REKT MIN-FLUKS • WMM2025 + UNIX-360"
+    : "🧲 MAGNETO 1:1 • WMM2025 + UNIX-360 + SHUE";
+}
 function cycleSpeed() {
-  const m = new Array(1, 3600, 86400), l = new Array("⏩ 1x Real", "⏩ 1h / seg", "⏩ 1d / seg");
+  const m = Array.of(1, 3600, 86400), l = Array.of("⏩ 1x Real", "⏩ 1h / seg", "⏩ 1d / seg");
   const idx = (m.indexOf(speedMult) + 1) % m.length;
   speedMult = m.at(idx); document.getElementById("btnSpeed").textContent = l.at(idx);
 }
 function scrubDays(v) { simOffsetMs = parseFloat(v) * 86400000; }
-function resetView() { simOffsetMs = 0; speedMult = 1; dragYaw = 0; dragPitch = 0; camMode = 0; updateCamBtn(); document.getElementById("dayRange").value = 0; document.getElementById("btnSpeed").textContent = "⏩ 1x Real"; }
+function resetView() {
+  simOffsetMs = 0; speedMult = 1; dragYaw = 0; dragPitch = 0; camMode = 0; lockedProbe = null;
+  updateCamBtn(); document.getElementById("dayRange").value = 0;
+  document.getElementById("btnSpeed").textContent = "⏩ 1x Real";
+}
 
+<!-- === PARTE 6/10 (Mitad 2): Matemáticas Vectoriales, GPS y Sensores === -->
 function latLonToECEF(laD, loD, r = 1.0) {
   const la = laD * Math.PI / 180, lo = loD * Math.PI / 180;
-  return new Array(r * Math.cos(la) * Math.cos(lo), r * Math.cos(la) * Math.sin(lo), r * Math.sin(la));
+  return Array.of(r * Math.cos(la) * Math.cos(lo), r * Math.cos(la) * Math.sin(lo), r * Math.sin(la));
 }
 function ecefToECI(v, g) {
   const cg = Math.cos(g), sg = Math.sin(g);
-  return new Array(v.at(0) * cg - v.at(1) * sg, v.at(0) * sg + v.at(1) * cg, v.at(2));
+  return Array.of(v.at(0) * cg - v.at(1) * sg, v.at(0) * sg + v.at(1) * cg, v.at(2));
+}
+function eciToLatLon(v, g) {
+  const cg = Math.cos(g), sg = Math.sin(g);
+  const xe = v.at(0) * cg + v.at(1) * sg;
+  const ye = -v.at(0) * sg + v.at(1) * cg;
+  const ze = v.at(2);
+  return {
+    lat: Math.asin(Math.max(-1, Math.min(1, ze))) * 180 / Math.PI,
+    lon: Math.atan2(ye, xe) * 180 / Math.PI
+  };
 }
 
 function makeCameraBasis(sP, nP, refVec, forwardMode = false) {
-  let uy = new Array(sP.at(0) - nP.at(0), sP.at(1) - nP.at(1), sP.at(2) - nP.at(2));
+  let uy = Array.of(sP.at(0) - nP.at(0), sP.at(1) - nP.at(1), sP.at(2) - nP.at(2));
   const my = Math.hypot(uy.at(0), uy.at(1), uy.at(2)) || 1;
-  uy = new Array(uy.at(0) / my, uy.at(1) / my, uy.at(2) / my);
+  uy = Array.of(uy.at(0) / my, uy.at(1) / my, uy.at(2) / my);
 
   let ux, uz;
   if (forwardMode) {
     const dot = refVec.at(0) * uy.at(0) + refVec.at(1) * uy.at(1) + refVec.at(2) * uy.at(2);
-    uz = new Array(refVec.at(0) - dot * uy.at(0), refVec.at(1) - dot * uy.at(1), refVec.at(2) - dot * uy.at(2));
+    uz = Array.of(refVec.at(0) - dot * uy.at(0), refVec.at(1) - dot * uy.at(1), refVec.at(2) - dot * uy.at(2));
     const mz = Math.hypot(uz.at(0), uz.at(1), uz.at(2)) || 1;
-    uz = new Array(uz.at(0) / mz, uz.at(1) / mz, uz.at(2) / mz);
-    ux = new Array(uy.at(1) * uz.at(2) - uy.at(2) * uz.at(1), uy.at(2) * uz.at(0) - uy.at(0) * uz.at(2), uy.at(0) * uz.at(1) - uy.at(1) * uz.at(0));
+    uz = Array.of(uz.at(0) / mz, uz.at(1) / mz, uz.at(2) / mz);
+    ux = Array.of(uy.at(1) * uz.at(2) - uy.at(2) * uz.at(1), uy.at(2) * uz.at(0) - uy.at(0) * uz.at(2), uy.at(0) * uz.at(1) - uy.at(1) * uz.at(0));
   } else {
-    let ref = new Array(refVec.at(1), -refVec.at(0), 0);
-    if (Math.hypot(ref.at(0), ref.at(1), ref.at(2)) < 0.1) ref = new Array(0, 1, 0);
-    ux = new Array(uy.at(1) * ref.at(2) - uy.at(2) * ref.at(1), uy.at(2) * ref.at(0) - uy.at(0) * ref.at(2), uy.at(0) * ref.at(1) - uy.at(1) * ref.at(0));
+    let ref = Array.of(refVec.at(1), -refVec.at(0), 0);
+    if (Math.hypot(ref.at(0), ref.at(1), ref.at(2)) < 0.1) ref = Array.of(0, 1, 0);
+    ux = Array.of(uy.at(1) * ref.at(2) - uy.at(2) * ref.at(1), uy.at(2) * ref.at(0) - uy.at(0) * ref.at(2), uy.at(0) * ref.at(1) - uy.at(1) * ref.at(0));
     const mx = Math.hypot(ux.at(0), ux.at(1), ux.at(2)) || 1;
-    ux = new Array(ux.at(0) / mx, ux.at(1) / mx, ux.at(2) / mx);
-    uz = new Array(ux.at(1) * uy.at(2) - ux.at(2) * uy.at(1), ux.at(2) * uy.at(0) - ux.at(0) * uy.at(2), ux.at(0) * uy.at(1) - ux.at(1) * uy.at(0));
+    ux = Array.of(ux.at(0) / mx, ux.at(1) / mx, ux.at(2) / mx);
+    uz = Array.of(ux.at(1) * uy.at(2) - ux.at(2) * uy.at(1), ux.at(2) * uy.at(0) - ux.at(0) * uy.at(2), ux.at(0) * uy.at(1) - ux.at(1) * uy.at(0));
   }
 
   if (dragYaw !== 0) {
     const cy = Math.cos(dragYaw), sy = Math.sin(dragYaw);
-    const nux = new Array(ux.at(0) * cy + uz.at(0) * sy, ux.at(1) * cy + uz.at(1) * sy, ux.at(2) * cy + uz.at(2) * sy);
-    uz = new Array(-ux.at(0) * sy + uz.at(0) * cy, -ux.at(1) * sy + uz.at(1) * cy, -ux.at(2) * sy + uz.at(2) * cy); ux = nux;
+    const nux = Array.of(ux.at(0) * cy + uz.at(0) * sy, ux.at(1) * cy + uz.at(1) * sy, ux.at(2) * cy + uz.at(2) * sy);
+    uz = Array.of(-ux.at(0) * sy + uz.at(0) * cy, -ux.at(1) * sy + uz.at(1) * cy, -ux.at(2) * sy + uz.at(2) * cy); ux = nux;
   }
   if (dragPitch !== 0) {
     const cp = Math.cos(dragPitch), sp = Math.sin(dragPitch);
-    const nuy = new Array(uy.at(0) * cp - uz.at(0) * sp, uy.at(1) * cp - uz.at(1) * sp, uy.at(2) * cp - uz.at(2) * sp);
-    uz = new Array(uy.at(0) * sp + uz.at(0) * cp, uy.at(1) * sp + uz.at(1) * cp, uy.at(2) * sp + uz.at(2) * cp); uy = nuy;
+    const nuy = Array.of(uy.at(0) * cp - uz.at(0) * sp, uy.at(1) * cp - uz.at(1) * sp, uy.at(2) * cp - uz.at(2) * sp);
+    uz = Array.of(uy.at(0) * sp + uz.at(0) * cp, uy.at(1) * sp + uz.at(1) * cp, uy.at(2) * sp + uz.at(2) * cp); uy = nuy;
   }
   return { ux, uy, uz };
 }
@@ -641,7 +763,7 @@ function project1to1(v, cam, cx, cy, fPx) {
 }
 
 let userLat = 25.68, userLon = -100.31, userLabel = "Monterrey", compassOn = false, phoneHeading = null;
-let showVanAllen = true, sensorOn = false, sensorUt = null, magSensorObj = null, anomalyCount = 0, lastVibMs = 0;
+let sensorOn = false, sensorUt = null, magSensorObj = null, anomalyCount = 0, lastVibMs = 0;
 let pauseInterval = null, pauseSecLeft = 120;
 
 document.getElementById("roosterLink").href = "https://kautrs." + "github.io/Rooster/";
@@ -652,6 +774,7 @@ function useUserGPS() {
   b.textContent = "⏳...";
   navigator.geolocation.getCurrentPosition(p => {
     userLat = p.coords.latitude; userLon = p.coords.longitude; userLabel = "Tu GPS";
+    lockedProbe = { lat: userLat, lon: userLon, label: "TU GPS" };
     b.classList.add("on"); b.textContent = "📍 GPS Activo";
     if (camDistRE > 12) camDistRE = 3.8;
   }, () => { b.textContent = "⚠️ GPS"; }, { enableHighAccuracy: true, timeout: 8000 });
@@ -677,7 +800,6 @@ async function togglePhoneCompass() {
   compassOn = !compassOn;
   b.classList.toggle("on", compassOn);
   if (compassOn && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-
     try { await DeviceOrientationEvent.requestPermission(); } catch (err) {}
   }
   if (compassOn) {
@@ -689,27 +811,18 @@ async function togglePhoneCompass() {
     phoneHeading = null;
   }
 }
-
 function onOrient(e) {
   const h = e.webkitCompassHeading ?? (e.alpha !== null ? (360 - e.alpha) % 360 : null);
   if (h !== null && !isNaN(h)) phoneHeading = h;
 }
 
-function toggleVanAllen() {
-  showVanAllen = !showVanAllen;
-  document.getElementById("btnVa").classList.toggle("on", showVanAllen);
-}
-
-// Radar Háptico Explorador: vibra al detectar anomalías magnéticas locales mientras caminas
 function toggleMagSensor() {
   const b = document.getElementById("btnScan");
   sensorOn = !sensorOn;
   b.classList.toggle("on", sensorOn);
   if (!sensorOn) {
     if (magSensorObj) { try { magSensorObj.stop(); } catch (err) {} }
-    sensorUt = null;
-    b.textContent = "📡 Explorador";
-    return;
+    sensorUt = null; b.textContent = "📡 Explorador"; return;
   }
   anomalyCount = 0;
   if ("Magnetometer" in window) {
@@ -719,61 +832,45 @@ function toggleMagSensor() {
         sensorUt = Math.hypot(magSensorObj.x, magSensorObj.y, magSensorObj.z);
         const baseUt = WMM2025.getLocalMetrics(userLat, userLon).intensityUt;
         if (Math.abs(sensorUt - baseUt) > 14 && (performance.now() - lastVibMs) > 2500) {
-          lastVibMs = performance.now();
-          anomalyCount++;
-          if (navigator.vibrate) navigator.vibrate(new Array(90, 50, 90));
+          lastVibMs = performance.now(); anomalyCount++;
+          if (navigator.vibrate) navigator.vibrate(Array.of(90, 50, 90));
         }
       });
-      magSensorObj.start();
-      b.textContent = "📳 Buscando...";
-    } catch (err) {
-      b.textContent = "⚠️ Sin Permiso";
-    }
-  } else {
-    b.textContent = "⚠️ Solo Móvil/Chrome";
-  }
+      magSensorObj.start(); b.textContent = "📳 Buscando...";
+    } catch (err) { b.textContent = "⚠️ Sin Permiso"; }
+  } else { b.textContent = "⚠️ Solo Móvil/Chrome"; }
 }
 
 function openPauseModal() {
   document.getElementById("pauseModal").classList.add("show");
-  pauseSecLeft = 120;
-  clearInterval(pauseInterval);
+  pauseSecLeft = 120; clearInterval(pauseInterval);
   const updateP = () => {
     const m = Math.floor(pauseSecLeft / 60), s = pauseSecLeft % 60;
     document.getElementById("pauseTimerTxt").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    if (pauseSecLeft <= 0) {
-      clearInterval(pauseInterval);
-      if (navigator.vibrate) navigator.vibrate(200);
-    }
+    if (pauseSecLeft <= 0) { clearInterval(pauseInterval); if (navigator.vibrate) navigator.vibrate(200); }
     pauseSecLeft--;
   };
-  updateP();
-  pauseInterval = setInterval(updateP, 1000);
+  updateP(); pauseInterval = setInterval(updateP, 1000);
 }
-
-function closePauseModal() {
-  clearInterval(pauseInterval);
-  document.getElementById("pauseModal").classList.remove("show");
-}
+function closePauseModal() { clearInterval(pauseInterval); document.getElementById("pauseModal").classList.remove("show"); }
 
 function shareMagneto() {
   const dObj = new Date(Date.now() + simOffsetMs);
   const yrFrac = dObj.getUTCFullYear() + (dObj.getUTCMonth() * 30.4 + dObj.getUTCDate()) / 365.25;
   const sw = SpaceWeather.get();
   const locM = WMM2025.getLocalMetrics(userLat, userLon, yrFrac, sw);
+  const ux = EquinoxMeridian.getUnix360Info(dObj.getTime());
   const url = location.protocol.startsWith("http") ? location.href : ("https://kautrs." + "github.io/Rooster/");
-  const txt = `🧲 Reporte Geofísico (${userLabel}): Escudo en ${locM.intensityUt.toFixed(2)} µT • Coord. Mag: ${Math.abs(locM.magLat).toFixed(1)}°${locM.magLat >= 0 ? "N" : "S"} • Viento Solar NOAA: ${Math.round(sw.speedKms)} km/s. Míralo en vivo en Magneto: ${url}`;
-  if (navigator.share) {
-    navigator.share({ title: "Magneto Geofísica", text: txt }).catch(err => {});
-  } else if (navigator.clipboard) {
+  const txt = `🧲 Reporte Geofísico (${ux.code} • ${userLabel}): Escudo en ${locM.intensityUt.toFixed(2)} µT • Coord. Mag: ${Math.abs(locM.magLat).toFixed(1)}°${locM.magLat >= 0 ? "N" : "S"} • Viento Solar NOAA: ${Math.round(sw.speedKms)} km/s. Míralo en vivo en Magneto: ${url}`;
+  if (navigator.share) navigator.share({ title: "Magneto Geofísica", text: txt }).catch(err => {});
+  else if (navigator.clipboard) {
     navigator.clipboard.writeText(txt);
-    const b = document.getElementById("btnShare");
-    b.textContent = "✅";
-    setTimeout(() => b.textContent = "📤", 2000);
+    const b = document.getElementById("btnShare"); b.textContent = "✅"; setTimeout(() => b.textContent = "📤", 2000);
   }
 }
 
 
+<!-- === PARTE 7/10: Renderizado 3D (HUD UNIX-360, Sol y Magnetosfera) === -->
 function render(nowP) {
   const dtF = (nowP - lastFrame) / 1000; lastFrame = nowP;
   if (speedMult !== 1) {
@@ -788,14 +885,27 @@ function render(nowP) {
   const curMs = Date.now() + simOffsetMs, dObj = new Date(curMs);
   const yrFrac = dObj.getUTCFullYear() + (dObj.getUTCMonth() * 30.4 + dObj.getUTCDate()) / 365.25;
 
-  const astro = AstroMagneto.getAstroState(curMs), poles = WMM2025.getMagneticPoles(yrFrac), eqLon = EquinoxMeridian.getSmoothLon(curMs);
+  const astro = AstroMagneto.getAstroState(curMs);
+  const poles = WMM2025.getMagneticPoles(yrFrac);
+  const eqLon = EquinoxMeridian.getSmoothLon(curMs);
+  const uxInfo = EquinoxMeridian.getUnix360Info(curMs);
   const sw = SpaceWeather.get();
   const isHelio = camDistRE >= 12000;
 
+  document.getElementById("lblNord").textContent = kvantLoreMode
+    ? `▲ Nord-Emis: ${poles.nLat.toFixed(1)}°N ${poles.nLon.toFixed(1)}°E`
+    : `▲ Emisión (N): ${poles.nLat.toFixed(1)}°N ${poles.nLon.toFixed(1)}°E`;
+  document.getElementById("lblSud").textContent = kvantLoreMode
+    ? `▼ Sud-In: ${Math.abs(poles.sLat).toFixed(1)}°S ${poles.sLon.toFixed(1)}°E`
+    : `▼ Entrada (S): ${Math.abs(poles.sLat).toFixed(1)}°S ${poles.sLon.toFixed(1)}°E`;
+
   const yrPct = ((astro.autumnDay365 / 365) * 100).toFixed(1);
   const seasonTag = astro.autumnDay365 <= 91 ? "Otoño → Solsticio Inv." : astro.autumnDay365 <= 182 ? "Invierno → Equinoccio Prim." : astro.autumnDay365 <= 274 ? "Primavera → Solsticio Ver." : "Verano → Equinoccio Otoño";
-  document.getElementById("dateLbl").textContent = `${dObj.toUTCString().replace("GMT", "UTC")} • 🌍 Día ${astro.autumnDay365} / 365 (${yrPct}% • ${seasonTag}) • Zoom: ${camDistRE.toFixed(0)} Rₑ`;
-  document.getElementById("eqMerLbl").textContent = `│ Equinoccio: ${Math.abs(eqLon).toFixed(1)}°${eqLon >= 0 ? "E" : "W"}`;
+  document.getElementById("dateLbl").textContent = `${uxInfo.code} (${uxInfo.month}) • ${dObj.toUTCString().replace("GMT", "UTC")} • 🌍 Día ${astro.autumnDay365}/365 (${yrPct}% • ${seasonTag}) • Zoom: ${camDistRE.toFixed(0)} Rₑ`;
+
+  const deltaMer = ((eqLon + 540) % 360) - 180;
+  document.getElementById("uxMerLbl").textContent = `│ UNIX 0° (Fijo • Prec: ${uxInfo.precDeg.toFixed(2)}°)`;
+  document.getElementById("eqMerLbl").textContent = `│ Equinoccio: ${Math.abs(eqLon).toFixed(1)}°${eqLon >= 0 ? "E" : "W"} (Δ ${deltaMer >= 0 ? "+" : ""}${deltaMer.toFixed(1)}°)`;
 
   const locM = WMM2025.getLocalMetrics(userLat, userLon, yrFrac, sw, astro.sunECI, astro.gmst);
   const dSign = locM.declDeg >= 0 ? "+" : "";
@@ -805,7 +915,6 @@ function render(nowP) {
   document.getElementById("localMagLbl").textContent = `🛡️ ${userLabel}: ${locM.intensityUt.toFixed(2)} µT (${locM.dstUt >= 0 ? "+" : ""}${(locM.dstUt * 1000).toFixed(0)}nT) • 🧭 ${dSign}${locM.declDeg.toFixed(1)}° • ${auroraAlert}`;
   document.getElementById("magCoordLbl").textContent = `🌐 Mag: ${Math.abs(locM.magLat).toFixed(1)}°${locM.magLat >= 0 ? "N" : "S"}, ${Math.abs(locM.magLon).toFixed(1)}°${locM.magLon >= 0 ? "E" : "W"} • MLT: ${String(mltH).padStart(2, "0")}:${String(mltM).padStart(2, "0")}`;
 
-  // Veredicto diario: Calma / Radar Háptico Explorador + Momento Exacto Fotografía/Drones
   const isStorm = sw.bzNt < -5 || sw.speedKms > 580 || sw.maxKp72 >= 5;
   let bioState = isStorm
     ? "⚡ Tormenta Activa (Posible fatiga / sueño ligero)"
@@ -827,37 +936,26 @@ function render(nowP) {
   const nPole = ecefToECI(latLonToECEF(poles.nLat, poles.nLon, 1.0), astro.gmst);
   const eqVecECI = ecefToECI(latLonToECEF(0, eqLon, 1.0), astro.gmst);
 
-
-
-
   let cam;
-  if (isHelio) cam = makeCameraBasis(new Array(0, 0, 1), new Array(0, 0, -1), new Array(0, 1, 0), false);
+  if (isHelio) cam = makeCameraBasis(Array.of(0, 0, 1), Array.of(0, 0, -1), Array.of(0, 1, 0), false);
   else if (camMode === 0) cam = makeCameraBasis(nPole, sPole, astro.sunECI, false);
-  else if (camMode === 1) cam = makeCameraBasis(new Array(0, 0, 1), new Array(0, 0, -1), astro.sunECI, false);
-  else cam = makeCameraBasis(new Array(0, 0, 1), new Array(0, 0, -1), eqVecECI, true);
-
-
-
-
-
-
-
-
+  else if (camMode === 1) cam = makeCameraBasis(Array.of(0, 0, 1), Array.of(0, 0, -1), astro.sunECI, false);
+  else cam = makeCameraBasis(Array.of(0, 0, 1), Array.of(0, 0, -1), eqVecECI, true);
 
   const sX = astro.sunECI.at(0), sY = astro.sunECI.at(1), sZ = astro.sunECI.at(2);
   const ox = isHelio ? sX * astro.rSunRE : 0;
   const oy = isHelio ? sY * astro.rSunRE : 0;
   const oz = isHelio ? sZ * astro.rSunRE : 0;
-  const projRel = (v) => project1to1(new Array(v.at(0) - ox, v.at(1) - oy, v.at(2) - oz), cam, cx, cy, fPx);
+  const projRel = (v) => project1to1(Array.of(v.at(0) - ox, v.at(1) - oy, v.at(2) - oz), cam, cx, cy, fPx);
 
-  const earthProj = projRel(new Array(0, 0, 0));
+  const earthProj = projRel(Array.of(0, 0, 0));
   const ex = earthProj.sx, ey = earthProj.sy;
   const R = earthProj.scale;
   const drawR = Math.max(3.5 * devicePixelRatio, R);
+  lastCamState = { ex, ey, drawR, cam, gmst: astro.gmst };
 
   ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, W, H);
 
-  // 0. Esfera celeste 3D (Estrellas ECI)
   for (let i = 0; i < STARS.length; i++) {
     const st = STARS.at(i);
     const sz = st.at(0) * cam.uz.at(0) + st.at(1) * cam.uz.at(1) + st.at(2) * cam.uz.at(2);
@@ -870,26 +968,24 @@ function render(nowP) {
     }
   }
 
-  // 0B. Órbita Elíptica Real de la Tierra alrededor del Sol (en vista 1 UA)
   if (isHelio && astro.earthOrbitRing) {
-    ctx.save(); ctx.setLineDash(new Array(4 * devicePixelRatio, 5 * devicePixelRatio));
+    ctx.save(); ctx.setLineDash(Array.of(4 * devicePixelRatio, 5 * devicePixelRatio));
     ctx.strokeStyle = "rgba(56, 189, 248, 0.35)"; ctx.lineWidth = 1.2 * devicePixelRatio; ctx.beginPath();
     for (let i = 0; i < astro.earthOrbitRing.length; i++) {
       const ptE = astro.earthOrbitRing.at(i);
-      const pE = projRel(new Array(ox - ptE.at(0), oy - ptE.at(1), oz - ptE.at(2)));
+      const pE = projRel(Array.of(ox - ptE.at(0), oy - ptE.at(1), oz - ptE.at(2)));
       if (i === 0) ctx.moveTo(pE.sx, pE.sy); else ctx.lineTo(pE.sx, pE.sy);
     }
     ctx.stroke(); ctx.restore();
   }
 
-  // 1. Sol 5778K (en el centro en vista 1 UA, o proyectado al borde celeste en vista cercana)
   const sunCamX = sX * cam.ux.at(0) + sY * cam.ux.at(1) + sZ * cam.ux.at(2);
   const sunCamY = sX * cam.uy.at(0) + sY * cam.uy.at(1) + sZ * cam.uy.at(2);
   const sunCamZ = sX * cam.uz.at(0) + sY * cam.uz.at(1) + sZ * cam.uz.at(2);
 
   const useSkyDome = !isHelio;
   const sunDistRender = useSkyDome ? Math.max(camDistRE * 0.92, 6.5) : astro.rSunRE;
-  const sProj = projRel(new Array(sX * sunDistRender, sY * sunDistRender, sZ * sunDistRender));
+  const sProj = projRel(Array.of(sX * sunDistRender, sY * sunDistRender, sZ * sunDistRender));
   const sunR = useSkyDome ? Math.max(7 * devicePixelRatio, fPx * 0.009) : Math.max(6 * devicePixelRatio, 109.1 * sProj.scale);
   const margin = 44 * devicePixelRatio;
 
@@ -909,16 +1005,14 @@ function render(nowP) {
   ctx.fillText("☀ SOL 5778K", visX, visY + sunR + 14 * devicePixelRatio);
   ctx.textAlign = "left";
 
-
-  // 2. Estela magnetosférica + Cono de Sombra (Umbra) anclados a la Tierra [ex, ey]
-  const tDir = projRel(new Array(-sX * 10, -sY * 10, -sZ * 10));
+  const tDir = projRel(Array.of(-sX * 10, -sY * 10, -sZ * 10));
   const umbraAng = Math.atan2(tDir.sy - ey, tDir.sx - ex);
   const tailAng = umbraAng - Math.atan2(29.78, sw.speedKms);
   const stormBoost = sw.bzNt < -4 ? 0.24 : 0.15;
 
   ctx.save(); ctx.translate(ex, ey); ctx.rotate(tailAng);
   const tg = ctx.createLinearGradient(0, -R * 12, R * 68, R * 12);
-  tg.addColorStop(0, `rgba(217,70,239,${stormBoost})`); tg.addColorStop(0.5, "rgba(139,92,246,.07)"); tg.addColorStop(1, "rgba(56,189,248,.015)");
+  tg.addColorStop(0, `rgba(168,85,247,${stormBoost})`); tg.addColorStop(0.5, "rgba(139,92,246,.07)"); tg.addColorStop(1, "rgba(56,189,248,.015)");
   ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(0, -R * 2.5); ctx.quadraticCurveTo(R * 22, -R * 15, R * 72, -R * 18); ctx.lineTo(R * 72, R * 18); ctx.quadraticCurveTo(R * 22, R * 15, 0, R * 2.5); ctx.closePath(); ctx.fill();
 
   const umbraGrad = ctx.createLinearGradient(0, 0, R * 65, 0);
@@ -928,18 +1022,18 @@ function render(nowP) {
   ctx.beginPath(); ctx.moveTo(0, -drawR * 0.98); ctx.lineTo(R * 65, -drawR * 0.45); ctx.lineTo(R * 65, drawR * 0.45); ctx.lineTo(0, drawR * 0.98); ctx.closePath(); ctx.fill();
   ctx.restore();
 
-  // 3. Órbita lunar punteada 1:1
-  ctx.save(); ctx.setLineDash(new Array(3 * devicePixelRatio, 4 * devicePixelRatio)); ctx.strokeStyle = "rgba(253,230,138,.3)"; ctx.lineWidth = 1.1 * devicePixelRatio; ctx.beginPath();
+  ctx.save(); ctx.setLineDash(Array.of(3 * devicePixelRatio, 4 * devicePixelRatio)); ctx.strokeStyle = "rgba(253,230,138,.3)"; ctx.lineWidth = 1.1 * devicePixelRatio; ctx.beginPath();
   for (let i = 0; i < astro.orbitRing.length; i++) {
+
     const pO = projRel(astro.orbitRing.at(i));
     if (i === 0) ctx.moveTo(pO.sx, pO.sy); else ctx.lineTo(pO.sx, pO.sy);
   }
   ctx.stroke(); ctx.restore();
 
-  // 4. Líneas RK45 + Partículas NOAA (Arcos cerrados + Líneas abiertas arrastradas por el viento solar)
+<!-- === PARTE 8/10: Líneas RK45, Corriente Anular (Anillo Dst) y Van Allen === -->
   const lines = new Array();
   if (!isHelio) {
-    const offsets = new Array(4, 9, 19); // 4° = líneas abiertas hacia la cola solar; 9° y 19° = arcos cerrados
+    const offsets = Array.of(4, 9, 19);
     for (let r = 0; r < offsets.length; r++) {
       for (let k = 0; k < 14; k++) {
         const pts = AstroMagneto.traceLineRK45(
@@ -960,21 +1054,58 @@ function render(nowP) {
         const p1 = projRel(ln.at(i - 1)), p2 = projRel(ln.at(i));
         if (((p1.z + p2.z) * 0.5 < earthProj.z) !== behind) continue;
         const t = i / ln.length;
-        ctx.strokeStyle = `rgba(${Math.round(232 - 176 * t)},${Math.round(121 + 68 * t)},${Math.round(249 - t)},${behind ? 0.24 : 0.72})`;
+        ctx.strokeStyle = `rgba(${Math.round(168 - 112 * t)},${Math.round(85 + 104 * t)},${Math.round(247 - t)},${behind ? 0.24 : 0.72})`;
         ctx.lineWidth = Math.max(0.8, (behind ? 1.0 : 1.5) * devicePixelRatio);
         ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
       }
       const pIdx = Math.floor(((plasmaPhase + (l % 5) * 0.2) % 1) * (ln.length - 1));
       const pp = projRel(ln.at(pIdx));
       if ((pp.z < earthProj.z) === behind && R > 4 * devicePixelRatio) {
-        ctx.fillStyle = (pIdx / ln.length) < 0.5 ? "#f5d0fe" : "#bae6fd";
+        ctx.fillStyle = (pIdx / ln.length) < 0.5 ? "#f3e8ff" : "#bae6fd";
         ctx.beginPath(); ctx.arc(pp.sx, pp.sy, 1.9 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
       }
     }
   };
   drawLines(true);
 
-  // 4B. Cinturones de Van Allen (Invariante Adiabático B <= Bm sobre WMM2025)
+  let mAxis = Array.of(sPole.at(0) - nPole.at(0), sPole.at(1) - nPole.at(1), sPole.at(2) - nPole.at(2));
+  const mLen = Math.hypot(mAxis.at(0), mAxis.at(1), mAxis.at(2)) || 1;
+  mAxis = Array.of(mAxis.at(0) / mLen, mAxis.at(1) / mLen, mAxis.at(2) / mLen);
+  let mU1 = Array.of(-mAxis.at(1), mAxis.at(0), 0);
+  const u1L = Math.hypot(mU1.at(0), mU1.at(1), mU1.at(2)) || 1;
+  mU1 = Array.of(mU1.at(0) / u1L, mU1.at(1) / u1L, 0);
+  const mU2 = Array.of(
+    mAxis.at(1) * mU1.at(2) - mAxis.at(2) * mU1.at(1),
+    mAxis.at(2) * mU1.at(0) - mAxis.at(0) * mU1.at(2),
+    mAxis.at(0) * mU1.at(1) - mAxis.at(1) * mU1.at(0)
+  );
+
+  const drawRingCurrent = (behind) => {
+    if (!showRingCurr || isHelio || R <= 6 * devicePixelRatio) return;
+    const rcRadius = 3.55;
+    const stormIntensity = Math.min(1, Math.max(0.22, Math.abs(locM.dstUt) * 18 + (sw.bzNt < 0 ? Math.abs(sw.bzNt) * 0.08 : 0.2)));
+    ctx.lineWidth = (1.6 + stormIntensity * 2.4) * devicePixelRatio;
+    for (let k = 0; k < 48; k++) {
+      const a1 = (k / 48) * Math.PI * 2;
+      const a2 = ((k + 1) / 48) * Math.PI * 2;
+      const p1 = projRel(Array.of(
+        (mU1.at(0) * Math.cos(a1) + mU2.at(0) * Math.sin(a1)) * rcRadius,
+        (mU1.at(1) * Math.cos(a1) + mU2.at(1) * Math.sin(a1)) * rcRadius,
+        (mU1.at(2) * Math.cos(a1) + mU2.at(2) * Math.sin(a1)) * rcRadius
+      ));
+      const p2 = projRel(Array.of(
+        (mU1.at(0) * Math.cos(a2) + mU2.at(0) * Math.sin(a2)) * rcRadius,
+        (mU1.at(1) * Math.cos(a2) + mU2.at(1) * Math.sin(a2)) * rcRadius,
+        (mU1.at(2) * Math.cos(a2) + mU2.at(2) * Math.sin(a2)) * rcRadius
+      ));
+      if (((p1.z + p2.z) * 0.5 < earthProj.z) !== behind) continue;
+      const pulse = 0.65 + 0.35 * Math.sin(a1 * 3 - nowP * 0.004);
+      ctx.strokeStyle = `rgba(251, 113, 133, ${(stormIntensity * pulse * (behind ? 0.35 : 0.85)).toFixed(2)})`;
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+    }
+  };
+  drawRingCurrent(true);
+
   if (showVanAllen && !isHelio && R > 5 * devicePixelRatio) {
     const stormBoostVA = sw.bzNt < -4 ? 1.55 : 1.0;
     const innerSeeds = 40, BmCrit = 38000;
@@ -995,14 +1126,6 @@ function render(nowP) {
       }
     }
 
-    let mAxis = new Array(sPole.at(0) - nPole.at(0), sPole.at(1) - nPole.at(1), sPole.at(2) - nPole.at(2));
-    const mLen = Math.hypot(mAxis.at(0), mAxis.at(1), mAxis.at(2)) || 1;
-    mAxis = new Array(mAxis.at(0) / mLen, mAxis.at(1) / mLen, mAxis.at(2) / mLen);
-    let mU1 = new Array(-mAxis.at(1), mAxis.at(0), 0);
-    const u1L = Math.hypot(mU1.at(0), mU1.at(1), mU1.at(2)) || 1;
-    mU1 = new Array(mU1.at(0) / u1L, mU1.at(1) / u1L, 0);
-    const mU2 = new Array(mAxis.at(1) * mU1.at(2) - mAxis.at(2) * mU1.at(1), mAxis.at(2) * mU1.at(0) - mAxis.at(0) * mU1.at(2), mAxis.at(0) * mU1.at(1) - mAxis.at(1) * mU1.at(0));
-
     ctx.fillStyle = `rgba(192, 132, 252, ${(0.42 * stormBoostVA).toFixed(2)})`;
     for (let i = 0; i < 260; i++) {
       const phi = ((i * 137.508 + nowP * 0.025) % 360) * Math.PI / 180;
@@ -1017,20 +1140,31 @@ function render(nowP) {
       const rad = baseL * asymFactor * cosL * cosL;
       if (rad < 1.1) continue;
       const eqR = rad * cosL, zH = rad * Math.sin(latB);
-      const pt = projRel(new Array(dirX * eqR + mAxis.at(0) * zH, dirY * eqR + mAxis.at(1) * zH, dirZ * eqR + mAxis.at(2) * zH));
+      const pt = projRel(Array.of(dirX * eqR + mAxis.at(0) * zH, dirY * eqR + mAxis.at(1) * zH, dirZ * eqR + mAxis.at(2) * zH));
       const dCenter = Math.hypot(pt.sx - ex, pt.sy - ey);
       if (pt.z < earthProj.z && dCenter < drawR) continue;
       ctx.beginPath(); ctx.arc(pt.sx, pt.sy, 1.45 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
     }
   }
 
-  // 5. Globo Terrestre en [ex, ey]
+<!-- === PARTE 9/10: Globo Terrestre HD, Línea Morada UNIX 0° y Luces Nocturnas === -->
+  // 5. Halo Atmosférico Rayleigh (Limb Glow) + Globo Terrestre HD en [ex, ey]
+  if (R > 6 * devicePixelRatio) {
+    const atmoGrad = ctx.createRadialGradient(ex, ey, drawR * 0.94, ex, ey, drawR * 1.16);
+    atmoGrad.addColorStop(0, "rgba(56, 189, 248, 0.42)");
+    atmoGrad.addColorStop(0.55, "rgba(14, 165, 233, 0.14)");
+    atmoGrad.addColorStop(1, "rgba(14, 165, 233, 0)");
+    ctx.fillStyle = atmoGrad;
+    ctx.beginPath(); ctx.arc(ex, ey, drawR * 1.16, 0, Math.PI * 2); ctx.fill();
+  }
+
   ctx.save(); ctx.beginPath(); ctx.arc(ex, ey, drawR, 0, Math.PI * 2); ctx.clip();
   const oc = ctx.createRadialGradient(ex + sunCamX * drawR * 0.55, ey - sunCamY * drawR * 0.55, drawR * 0.08, ex, ey, drawR);
   oc.addColorStop(0, "#2563eb"); oc.addColorStop(0.65, "#1d4ed8"); oc.addColorStop(1, "#09152b");
   ctx.fillStyle = oc; ctx.fillRect(ex - drawR, ey - drawR, drawR * 2, drawR * 2);
 
   if (R > 8 * devicePixelRatio) {
+    // 5A. Continentes e Islas HD
     ctx.lineWidth = 0.85 * devicePixelRatio;
     for (let c = 0; c < LANDMASSES.length; c++) {
       const lm = LANDMASSES.at(c), pairs = lm.at(2).split(" ");
@@ -1043,29 +1177,93 @@ function render(nowP) {
       }
       if (st) { ctx.closePath(); ctx.fill(); ctx.stroke(); }
     }
-    ctx.strokeStyle = "rgba(148,163,184,.35)"; ctx.lineWidth = 1 * devicePixelRatio; ctx.beginPath(); let eq0St = false;
-    for (let lo = -180; lo <= 180; lo += 6) {
-      const p0 = projRel(ecefToECI(latLonToECEF(0, lo, 1.002), astro.gmst));
-      if (p0.z > earthProj.z - 0.05) { if (!eq0St) { ctx.moveTo(p0.sx, p0.sy); eq0St = true; } else ctx.lineTo(p0.sx, p0.sy); } else eq0St = false;
+
+    // 5B. Cordilleras principales (relieve sutil)
+    ctx.strokeStyle = "rgba(180, 130, 70, 0.55)";
+    ctx.lineWidth = 1.6 * devicePixelRatio;
+    for (let m = 0; m < MOUNTAIN_RANGES.length; m++) {
+      const pairs = MOUNTAIN_RANGES.at(m).split(" ");
+      let stM = false; ctx.beginPath();
+      for (let j = 0; j < pairs.length; j++) {
+        const co = pairs.at(j).split(",");
+        const pt = projRel(ecefToECI(latLonToECEF(parseFloat(co.at(1)), parseFloat(co.at(0)), 1.001), astro.gmst));
+        if (pt.z > earthProj.z - 0.05) { if (!stM) { ctx.moveTo(pt.sx, pt.sy); stM = true; } else ctx.lineTo(pt.sx, pt.sy); } else stM = false;
+      }
+      ctx.stroke();
+    }
+
+    // 5C. Retícula geográfica curva cada 30° (con interruptor)
+    if (showGeoGrid) {
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+      ctx.lineWidth = 0.7 * devicePixelRatio;
+      for (let latG = -60; latG <= 60; latG += 30) {
+        let stG = false; ctx.beginPath();
+        for (let loG = -180; loG <= 180; loG += 10) {
+          const pG = projRel(ecefToECI(latLonToECEF(latG, loG, 1.0015), astro.gmst));
+          if (pG.z > earthProj.z - 0.04) { if (!stG) { ctx.moveTo(pG.sx, pG.sy); stG = true; } else ctx.lineTo(pG.sx, pG.sy); } else stG = false;
+        }
+        ctx.stroke();
+      }
+      for (let loG = -150; loG <= 180; loG += 30) {
+        if (loG === 0) continue;
+        let stG = false; ctx.beginPath();
+        for (let laG = -80; laG <= 80; laG += 10) {
+          const pG = projRel(ecefToECI(latLonToECEF(laG, loG, 1.0015), astro.gmst));
+          if (pG.z > earthProj.z - 0.04) { if (!stG) { ctx.moveTo(pG.sx, pG.sy); stG = true; } else ctx.lineTo(pG.sx, pG.sy); } else stG = false;
+        }
+        ctx.stroke();
+      }
+    }
+
+    // 5D. LÍNEA MORADA FIJA: Meridiano Ancla UNIX (0° Greenwich / 1970)
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 2.4 * devicePixelRatio;
+    ctx.beginPath(); let uxSt = false;
+    for (let la = -90; la <= 90; la += 4) {
+      const pUx = projRel(ecefToECI(latLonToECEF(la, 0, 1.003), astro.gmst));
+      if (pUx.z > earthProj.z - 0.05) { if (!uxSt) { ctx.moveTo(pUx.sx, pUx.sy); uxSt = true; } else ctx.lineTo(pUx.sx, pUx.sy); } else uxSt = false;
     }
     ctx.stroke();
 
-    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.2 * devicePixelRatio; ctx.beginPath(); let eqSt = false;
+    // 5E. LÍNEA ROJA MÓVIL: Meridiano del Equinoccio de Otoño
+    ctx.strokeStyle = "#ef4444";
+    ctx.lineWidth = 2.2 * devicePixelRatio;
+    ctx.beginPath(); let eqSt = false;
     for (let la = -90; la <= 90; la += 4) {
-      const pEq = projRel(ecefToECI(latLonToECEF(la, eqLon, 1.003), astro.gmst));
+      const pEq = projRel(ecefToECI(latLonToECEF(la, eqLon, 1.0035), astro.gmst));
       if (pEq.z > earthProj.z - 0.05) { if (!eqSt) { ctx.moveTo(pEq.sx, pEq.sy); eqSt = true; } else ctx.lineTo(pEq.sx, pEq.sy); } else eqSt = false;
     }
     ctx.stroke();
   }
 
+  // 5F. Sombra nocturna + Terminador Crepuscular (Línea Gris Ionosférica)
   const sAng2D = Math.atan2(-sunCamY, sunCamX);
   const dayFactor = Math.max(-1, Math.min(1, sunCamZ));
   ctx.save(); ctx.translate(ex, ey); ctx.rotate(sAng2D);
   const sh = ctx.createLinearGradient(-drawR, 0, drawR, 0);
+  const termPos = Math.max(0.15, Math.min(0.85, 0.5 - dayFactor * 0.35));
   sh.addColorStop(0, `rgba(2,4,10,${(0.88 - dayFactor * 0.25).toFixed(2)})`);
-  sh.addColorStop(Math.max(0.15, Math.min(0.85, 0.5 - dayFactor * 0.35)), "rgba(2,4,10,0.42)");
+  sh.addColorStop(Math.max(0.05, termPos - 0.08), "rgba(2,4,10,0.78)");
+  sh.addColorStop(termPos, "rgba(88, 28, 135, 0.32)");
+  sh.addColorStop(Math.min(0.95, termPos + 0.08), "rgba(251, 146, 60, 0.14)");
   sh.addColorStop(1, "rgba(2,4,10,0)");
   ctx.fillStyle = sh; ctx.fillRect(-drawR, -drawR, drawR * 2, drawR * 2); ctx.restore();
+
+  // 5G. Luces urbanas en el hemisferio nocturno
+  if (R > 16 * devicePixelRatio) {
+    ctx.fillStyle = "rgba(253, 224, 71, 0.85)";
+    for (let i = 0; i < NIGHT_CITIES.length; i++) {
+      const cPair = NIGHT_CITIES.at(i);
+      const vECI = ecefToECI(latLonToECEF(cPair.at(0), cPair.at(1), 1.002), astro.gmst);
+      const sunDot = vECI.at(0) * sX + vECI.at(1) * sY + vECI.at(2) * sZ;
+      if (sunDot < -0.05) {
+        const ptC = projRel(vECI);
+        if (ptC.z > earthProj.z - 0.02) {
+          ctx.beginPath(); ctx.arc(ptC.sx, ptC.sy, 1.25 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+  }
   ctx.restore();
 
   ctx.strokeStyle = "rgba(96,165,250,.48)"; ctx.lineWidth = 1.6 * devicePixelRatio; ctx.beginPath(); ctx.arc(ex, ey, drawR, 0, Math.PI * 2); ctx.stroke();
@@ -1073,10 +1271,47 @@ function render(nowP) {
     ctx.fillStyle = "#93c5fd"; ctx.font = `700 ${9.5 * devicePixelRatio}px system-ui`;
     ctx.fillText("TIERRA", ex + drawR + 6 * devicePixelRatio, ey + 3 * devicePixelRatio);
   }
+  drawRingCurrent(false);
   drawLines(false);
 
-  // 6. Pin Ubicación + Zonas Escudo + Óvalos Aurorales 3D + Polos
+
+<!-- === PARTE 10/10 (Mitad 1): Estela Polar, Brújula y Zonas Escudo === -->
+  // 6. Estela Histórica del Polo Norte (1890-2026) + Pin GPS + Zonas Escudo + Óvalos Aurorales + Polos
   if (R > 12 * devicePixelRatio) {
+    // 6A. Estela histórica del Polo Norte Magnético (1890 -> 2026)
+    ctx.save();
+    ctx.setLineDash(Array.of(2.5 * devicePixelRatio, 3 * devicePixelRatio));
+    ctx.strokeStyle = "rgba(253, 224, 71, 0.72)";
+    ctx.lineWidth = 1.4 * devicePixelRatio;
+    ctx.beginPath();
+    let stHist = false;
+    for (let h = 0; h < poles.history.length; h++) {
+      const pair = poles.history.at(h);
+      const ptH = projRel(ecefToECI(latLonToECEF(pair.at(0), pair.at(1), 1.005), astro.gmst));
+      if (ptH.z > earthProj.z - 0.05) {
+        if (!stHist) { ctx.moveTo(ptH.sx, ptH.sy); stHist = true; }
+        else ctx.lineTo(ptH.sx, ptH.sy);
+      } else stHist = false;
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    const p0Pair = poles.history.at(0);
+    const p1890 = projRel(ecefToECI(latLonToECEF(p0Pair.at(0), p0Pair.at(1), 1.005), astro.gmst));
+    if (p1890.z > earthProj.z - 0.05 && R > 24 * devicePixelRatio) {
+      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(p1890.sx, p1890.sy, 2.2 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
+      ctx.font = `700 ${7.5 * devicePixelRatio}px ui-monospace, monospace`;
+      ctx.fillText("1890", p1890.sx + 4 * devicePixelRatio, p1890.sy + 2 * devicePixelRatio);
+    }
+
+    // 6B. Etiqueta sobre Meridiano Fijo UNIX (0°)
+    const pUxTag = projRel(ecefToECI(latLonToECEF(18, 0, 1.005), astro.gmst));
+    if (pUxTag.z > earthProj.z - 0.05 && R > 28 * devicePixelRatio) {
+      ctx.fillStyle = "#d8b4fe"; ctx.font = `700 ${7.8 * devicePixelRatio}px ui-monospace, monospace`;
+      ctx.fillText("UNIX 0°", pUxTag.sx + 4 * devicePixelRatio, pUxTag.sy);
+    }
+
+    // 6C. Pin de Ubicación Activa del Usuario
     const pUser = projRel(ecefToECI(latLonToECEF(userLat, userLon, 1.005), astro.gmst));
     if (pUser.z > earthProj.z - 0.1) {
       ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(pUser.sx, pUser.sy, 4.2 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
@@ -1085,12 +1320,11 @@ function render(nowP) {
       ctx.fillText(`📍 ${userLabel} (${locM.intensityUt.toFixed(0)}µT)`, pUser.sx + 7 * devicePixelRatio, pUser.sy + 3 * devicePixelRatio);
     }
 
+    // 6D. Brújula Móvil en Pantalla
     if (compassOn) {
       const cX = W - 64 * devicePixelRatio, cY = H - 84 * devicePixelRatio, cR = 32 * devicePixelRatio;
       ctx.save(); ctx.translate(cX, cY);
-
-
-      ctx.fillStyle = "rgba(9,14,26,.85)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.5 * devicePixelRatio;
+      ctx.fillStyle = "rgba(9,14,26,.85)"; ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 1.5 * devicePixelRatio;
       ctx.beginPath(); ctx.arc(0, 0, cR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       const magRad = ((phoneHeading ?? 0) * -Math.PI) / 180;
       const trueRad = magRad + (locM.declDeg * Math.PI) / 180;
@@ -1103,6 +1337,7 @@ function render(nowP) {
       ctx.restore();
     }
 
+    // 6E. Zonas del Escudo Geomagnético
     const drawShieldZone = (la, lo, radMult, colRgba, colTxt, label) => {
       const pt = projRel(ecefToECI(latLonToECEF(la, lo, 1.002), astro.gmst));
       if (pt.z <= earthProj.z - 0.1) return;
@@ -1116,14 +1351,15 @@ function render(nowP) {
     drawShieldZone(-26, -45, 0.36, "rgba(245, 158, 11, 0.34)", "#fcd34d", "⚠️ SAA (~22µT)");
     drawShieldZone(-60, 135, 0.34, "rgba(16, 185, 129, 0.32)", "#6ee7b7", "🛡️ MÁX SUR (~67µT)");
     drawShieldZone(66, 105,  0.34, "rgba(16, 185, 129, 0.30)", "#6ee7b7", "🛡️ MÁX NORTE (~61µT)");
-
+<!-- === PARTE 10/10 (Mitad 2): Óvalos Aurorales, Sonda Anclable, Luna 1:1 y Cierre === -->
+    // 6F. Óvalos Aurorales 3D
     const drawAuroraOval = (pLat, pLon, col) => {
       const p0 = latLonToECEF(pLat, pLon, 1.0);
       const px = p0.at(0), py = p0.at(1), pz = p0.at(2);
-      let u1 = new Array(-py, px, 0);
+      let u1 = Array.of(-py, px, 0);
       const m1 = Math.hypot(u1.at(0), u1.at(1), u1.at(2)) || 1;
-      u1 = new Array(u1.at(0) / m1, u1.at(1) / m1, 0);
-      const u2 = new Array(py * u1.at(2) - pz * u1.at(1), pz * u1.at(0) - px * u1.at(2), px * u1.at(1) - py * u1.at(0));
+      u1 = Array.of(u1.at(0) / m1, u1.at(1) / m1, 0);
+      const u2 = Array.of(py * u1.at(2) - pz * u1.at(1), pz * u1.at(0) - px * u1.at(2), px * u1.at(1) - py * u1.at(0));
 
       const angRad = (90 - locM.auroraLat) * Math.PI / 180;
       const cosA = Math.cos(angRad), sinA = Math.sin(angRad);
@@ -1135,21 +1371,22 @@ function render(nowP) {
         const vx = (px * cosA + (u1.at(0) * cT + u2.at(0) * sT) * sinA) * 1.012;
         const vy = (py * cosA + (u1.at(1) * cT + u2.at(1) * sT) * sinA) * 1.012;
         const vz = (pz * cosA + (u1.at(2) * cT + u2.at(2) * sT) * sinA) * 1.012;
-        const pt = projRel(ecefToECI(new Array(vx, vy, vz), astro.gmst));
+        const pt = projRel(ecefToECI(Array.of(vx, vy, vz), astro.gmst));
         if (pt.z > earthProj.z - 0.05) { if (!stA) { ctx.moveTo(pt.sx, pt.sy); stA = true; } else ctx.lineTo(pt.sx, pt.sy); } else stA = false;
       }
       ctx.stroke();
     };
-    drawAuroraOval(poles.sLat, poles.sLon, "rgba(232, 121, 249, 0.75)");
-    drawAuroraOval(poles.nLat, poles.nLon, "rgba(52, 211, 153, 0.75)");
+    drawAuroraOval(poles.sLat, poles.sLon, "rgba(192, 132, 252, 0.78)");
+    drawAuroraOval(poles.nLat, poles.nLon, "rgba(52, 211, 153, 0.78)");
 
+    // 6G. Eje Geográfico y Polos Magnéticos (Convención Real Norte -> Sur)
     const pNG = projRel(ecefToECI(latLonToECEF(90, 0, 1.0), astro.gmst));
     if (pNG.z > earthProj.z - 0.2) {
       ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 1.8 * devicePixelRatio; ctx.beginPath(); ctx.moveTo(pNG.sx, pNG.sy); ctx.lineTo(pNG.sx, pNG.sy - 14 * devicePixelRatio); ctx.stroke();
       ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(pNG.sx, pNG.sy - 15 * devicePixelRatio, 3.8 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
     }
     const pEm = projRel(nPole), pIn = projRel(sPole);
-    ctx.save(); ctx.setLineDash(new Array(4 * devicePixelRatio, 4 * devicePixelRatio)); ctx.strokeStyle = "rgba(248,250,252,.35)"; ctx.lineWidth = 1.2 * devicePixelRatio;
+    ctx.save(); ctx.setLineDash(Array.of(4 * devicePixelRatio, 4 * devicePixelRatio)); ctx.strokeStyle = "rgba(248,250,252,.35)"; ctx.lineWidth = 1.2 * devicePixelRatio;
     ctx.beginPath(); ctx.moveTo(pEm.sx, pEm.sy); ctx.lineTo(pIn.sx, pIn.sy); ctx.stroke(); ctx.restore();
     const glow = (pt, col, lbl) => {
       if (pt.z < earthProj.z - 0.25) return;
@@ -1158,22 +1395,42 @@ function render(nowP) {
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(pt.sx, pt.sy, 3 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = col; ctx.font = `700 ${10 * devicePixelRatio}px system-ui`; ctx.fillText(lbl, pt.sx + 8 * devicePixelRatio, pt.sy + 3 * devicePixelRatio);
     };
-    glow(pEm, "#e879f9", "EMISIÓN (NORTE)"); glow(pIn, "#38bdf8", "ENTRADA (SUR)");
+    glow(pEm, "#e879f9", kvantLoreMode ? "NORD-EMIS (NORTE)" : "EMISIÓN (NORTE)");
+    glow(pIn, "#38bdf8", kvantLoreMode ? "SUD-IN (SUR)" : "ENTRADA (SUR)");
 
+    // 6H. Sonda Magnética Anclada en Superficie (lockedProbe)
+    if (lockedProbe && R > 18 * devicePixelRatio) {
+      const pProbe = projRel(ecefToECI(latLonToECEF(lockedProbe.lat, lockedProbe.lon, 1.006), astro.gmst));
+      if (pProbe.z > earthProj.z - 0.05) {
+        const probeM = WMM2025.getLocalMetrics(lockedProbe.lat, lockedProbe.lon, yrFrac, sw, astro.sunECI, astro.gmst);
+        ctx.save();
+        ctx.strokeStyle = "#c084fc";
+        ctx.lineWidth = 1.6 * devicePixelRatio;
+        ctx.beginPath(); ctx.arc(pProbe.sx, pProbe.sy, 7 * devicePixelRatio, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#e879f9";
+        ctx.beginPath(); ctx.arc(pProbe.sx, pProbe.sy, 2.5 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
+
+        const boxW = 166 * devicePixelRatio, boxH = 44 * devicePixelRatio;
+        const bx = Math.min(W - boxW - 10, pProbe.sx + 11 * devicePixelRatio);
+        const by = Math.max(10, pProbe.sy - boxH - 8 * devicePixelRatio);
+        ctx.fillStyle = "rgba(9, 14, 26, 0.92)";
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.7)";
+        ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 8 * devicePixelRatio); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "#f3e8ff";
+        ctx.font = `700 ${8.2 * devicePixelRatio}px ui-monospace, monospace`;
+        const latS = `${Math.abs(lockedProbe.lat).toFixed(1)}°${lockedProbe.lat >= 0 ? "N" : "S"}`;
+        const lonS = `${Math.abs(lockedProbe.lon).toFixed(1)}°${lockedProbe.lon >= 0 ? "E" : "W"}`;
+        ctx.fillText(`🎯 ${lockedProbe.label} ${latS} ${lonS}`, bx + 7 * devicePixelRatio, by + 15 * devicePixelRatio);
+        ctx.fillStyle = "#34d399";
+        ctx.fillText(`B: ${probeM.intensityUt.toFixed(1)}µT • Inc: ${probeM.inclDeg.toFixed(0)}°`, bx + 7 * devicePixelRatio, by + 31 * devicePixelRatio);
+        ctx.restore();
+      }
+    }
   }
 
-
-
-
-
-
-
-
-
-
-
   // 7. Luna 1:1
-  const mProj = projRel(new Array(astro.moonECI.at(0) * astro.rMoonRE, astro.moonECI.at(1) * astro.rMoonRE, astro.moonECI.at(2) * astro.rMoonRE));
+  const mProj = projRel(Array.of(astro.moonECI.at(0) * astro.rMoonRE, astro.moonECI.at(1) * astro.rMoonRE, astro.moonECI.at(2) * astro.rMoonRE));
   const mRad = Math.max(2.5 * devicePixelRatio, 0.2727 * mProj.scale);
   const dotTail = astro.moonECI.at(0) * (-sX) + astro.moonECI.at(1) * (-sY) + astro.moonECI.at(2) * (-sZ);
   const inTail = dotTail > 0.88 && Math.abs(astro.latEclDeg) < 4.2;
@@ -1187,7 +1444,7 @@ function render(nowP) {
 
   if (inTail) {
     const mg = ctx.createRadialGradient(mProj.sx, mProj.sy, mRad * 0.5, mProj.sx, mProj.sy, mRad * 4.5);
-    mg.addColorStop(0, "rgba(232,121,249,.65)"); mg.addColorStop(1, "rgba(56,189,248,0)");
+    mg.addColorStop(0, "rgba(168,85,247,.65)"); mg.addColorStop(1, "rgba(56,189,248,0)");
     ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mProj.sx, mProj.sy, mRad * 4.5, 0, Math.PI * 2); ctx.fill();
   }
 
@@ -1200,7 +1457,7 @@ function render(nowP) {
   ctx.fillStyle = mSh; ctx.fillRect(-mRad, -mRad, mRad * 2, mRad * 2);
   ctx.restore();
 
-  ctx.strokeStyle = inEclipse ? "#ef4444" : (inTail ? "#e879f9" : "#94a3b8");
+  ctx.strokeStyle = inEclipse ? "#ef4444" : (inTail ? "#c084fc" : "#94a3b8");
   ctx.lineWidth = 1.2 * devicePixelRatio;
   ctx.beginPath(); ctx.arc(mProj.sx, mProj.sy, mRad, 0, Math.PI * 2); ctx.stroke();
   if (!isHelio) {
